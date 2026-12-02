@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Components\Markdown;
 use App\Models;
 use App\Models\Addon;
 use App\Models\Game;
@@ -30,9 +31,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Blade::component('button', Button::class);
+        Blade::component('buk-markdown', Markdown::class);
 
         Relation::morphMap([
-            'addon' => Models\Addon::class,
+            'addon' => Addon::class,
             'question' => Models\Question::class,
             'sponsor' => Models\Sponsor::class,
             'version' => Models\Version::class,

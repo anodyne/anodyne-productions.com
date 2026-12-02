@@ -7,6 +7,12 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
 </p>
 
+## Runtime requirements
+
+This application runs on Laravel 13 with PHP 8.5. Composer resolves dependencies
+against PHP 8.5.0, and CI uses PHP 8.5. Use PHP 8.5 for the web server, queue
+workers, and scheduler as well.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
