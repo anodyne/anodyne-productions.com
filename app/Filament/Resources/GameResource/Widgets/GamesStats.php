@@ -9,7 +9,7 @@ use Illuminate\Support\Number;
 
 class GamesStats extends BaseWidget
 {
-    protected static ?string $pollingInterval = null;
+    protected ?string $pollingInterval = null;
 
     protected function getCards(): array
     {

@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Enums\ReleaseSeverity;
+use App\Models\Game;
 use App\Models\ReleaseSeries;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Game>
+ * @extends Factory<Game>
  */
 class ReleaseFactory extends Factory
 {
@@ -19,7 +20,7 @@ class ReleaseFactory extends Factory
     public function definition()
     {
         return [
-            'version' => str($this->faker->words(3, asText: true))->title(),
+            'version' => (string) str($this->faker->words(3, asText: true))->title(),
             'notes' => $this->faker->paragraph,
             'severity' => $this->faker->randomElement(ReleaseSeverity::cases()),
             'date' => now(),

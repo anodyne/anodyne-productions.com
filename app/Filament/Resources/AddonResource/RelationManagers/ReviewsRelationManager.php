@@ -3,18 +3,18 @@
 namespace App\Filament\Resources\AddonResource\RelationManagers;
 
 use App\Models\Review;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\TextEntry\TextEntrySize;
-use Filament\Infolists\Infolist;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-use Mokhosh\FilamentRating\Columns\RatingColumn;
-use Mokhosh\FilamentRating\Entries\RatingEntry;
 
 class ReviewsRelationManager extends RelationManager
 {
@@ -22,19 +22,20 @@ class ReviewsRelationManager extends RelationManager
 
     protected static ?string $modelLabel = 'review';
 
-    public function infolist(Infolist $infolist): Infolist
+    public function infolist(Schema $schema): Schema
     {
-        return $infolist->schema([
+        return $schema->components([
             TextEntry::make('user_id')
                 ->label('')
-                ->size(TextEntrySize::Large)
+                ->size(TextSize::Large)
                 ->weight(FontWeight::SemiBold)
                 ->formatStateUsing(fn (Review $record): ?string => $record->user->name),
-            RatingEntry::make('rating')
+            ViewEntry::make('rating')
+                ->view('filament.infolists.entries.rating')
                 ->label('Rating'),
             TextEntry::make('content')
                 ->label('')
-                ->size(TextEntrySize::Large),
+                ->size(TextSize::Large),
         ])->columns(1);
     }
 
@@ -43,9 +44,9 @@ class ReviewsRelationManager extends RelationManager
         return $table
             ->columns([
                 TextColumn::make('user.name'),
-                RatingColumn::make('rating')->color('primary'),
+                ViewColumn::make('rating')->view('filament.components.rating'),
             ])
-            ->actions([
+            ->recordActions([
                 ViewAction::make()->iconButton(),
                 DeleteAction::make()->iconButton(),
             ])

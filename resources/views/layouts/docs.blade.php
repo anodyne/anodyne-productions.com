@@ -21,7 +21,7 @@
         <div
           x-menu:items
           x-transition.origin.top.left
-          class="absolute left-0 w-40 mt-2 z-10 origin-top-left bg-white dark:bg-slate-800 shadow-md ring-1 ring-slate-900/10 dark:ring-0 dark:highlight-white/5 rounded-lg outline-none p-1"
+          class="absolute left-0 w-40 mt-2 z-10 origin-top-left bg-white dark:bg-slate-800 shadow-md ring-1 ring-slate-900/10 dark:ring-0 dark:highlight-white/5 rounded-lg outline-hidden p-1"
           x-cloak
         >
           @foreach (config('anodyne.docs-versions') as $docVersion)
@@ -119,7 +119,7 @@
               >
                 <button
                   type="button"
-                  class="hidden w-full lg:flex items-center text-sm leading-6 text-slate-400 rounded-md ring-1 ring-slate-900/10 shadow-sm py-1.5 pl-2 pr-3 hover:ring-slate-300 dark:bg-slate-800 dark:highlight-white/5 dark:hover:bg-slate-700"
+                  class="hidden w-full lg:flex items-center text-sm leading-6 text-slate-400 rounded-md ring-1 ring-slate-900/10 shadow-xs py-1.5 pl-2 pr-3 hover:ring-slate-300 dark:bg-slate-800 dark:highlight-white/5 dark:hover:bg-slate-700"
                   @click="open = true"
                 >
                   <svg width="24" height="24" fill="none" aria-hidden="true" class="mr-3 flex-none"><path d="m19 19-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle></svg>
@@ -128,12 +128,12 @@
 
                 <div x-dialog x-model="open" :initial-focus="$refs.searchField">
                   <template x-teleport="#overlay">
-                    <div x-dialog:overlay class="fixed inset-0 bg-slate-900 bg-opacity-25 transition-opacity z-[100] backdrop-blur"></div>
+                    <div x-dialog:overlay class="fixed inset-0 bg-slate-900/25 transition-opacity z-[100] backdrop-blur-sm"></div>
                   </template>
 
                   <template x-teleport="#modal">
                     <div x-dialog:panel class="fixed inset-0 z-[100] overflow-y-auto p-4 sm:p-6 md:p-20">
-                      <div class="mx-auto max-w-xl transform divide-y divide-slate-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all">
+                      <div class="mx-auto max-w-xl transform divide-y divide-slate-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 transition-all">
                         <div class="relative">
                           <svg class="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
@@ -145,10 +145,10 @@
                   </template>
                 </div>
               </div>
-              <div class="h-8 bg-gradient-to-b from-white dark:from-slate-900"></div>
+              <div class="h-8 bg-linear-to-b/srgb from-white dark:from-slate-900"></div>
             @else
               <div class="h-1.5 bg-white dark:bg-slate-900"></div>
-              <div class="h-8 bg-gradient-to-b from-white dark:from-slate-900"></div>
+              <div class="h-8 bg-linear-to-b/srgb from-white dark:from-slate-900"></div>
             @endif
           </div>
 

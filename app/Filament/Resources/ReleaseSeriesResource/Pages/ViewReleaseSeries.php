@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\ReleaseSeriesResource\Pages;
 
 use App\Filament\Resources\ReleaseSeriesResource;
-use Filament\Pages\Actions;
+use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewReleaseSeries extends ViewRecord
@@ -13,7 +13,7 @@ class ViewReleaseSeries extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\EditAction::make(),
+            EditAction::make(),
         ];
     }
 }

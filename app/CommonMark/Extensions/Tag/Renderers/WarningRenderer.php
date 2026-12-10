@@ -14,7 +14,7 @@ class WarningRenderer implements NodeRendererInterface
         return new HtmlElement(
             'div',
             [
-                'class' => 'my-8 flex gap-2.5 rounded-2xl p-4 leading-6 border border-amber-500/20 bg-amber-50/50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/5 dark:text-amber-200 dark:[--tw-prose-links:theme(colors.white)] dark:[--tw-prose-links-hover:theme(colors.amber.300)',
+                'class' => 'my-8 flex gap-2.5 rounded-2xl p-4 leading-6 border border-amber-500/20 bg-amber-50/50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/5 dark:text-amber-200 dark:[--tw-prose-links:var(--color-white)] dark:[--tw-prose-links-hover:var(--color-amber-300)]',
             ],
             [
                 svg('flex-alert-diamond')->class('h-6 w-6 flex-none')->toHtml(),

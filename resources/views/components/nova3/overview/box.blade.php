@@ -1,9 +1,9 @@
 @props([
-  'bgDirection' => 'bg-gradient-to-br',
+  'bgDirection' => 'bg-linear-to-br/srgb',
   'bgFrom',
   'bgVia' => false,
   'bgTo',
-  'borderDirection' => 'bg-gradient-to-br',
+  'borderDirection' => 'bg-linear-to-br/srgb',
   'borderFrom',
   'borderVia' => false,
   'borderTo',

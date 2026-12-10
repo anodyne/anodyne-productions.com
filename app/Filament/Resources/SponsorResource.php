@@ -2,12 +2,26 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\SponsorResource\Pages;
+use App\Filament\Resources\SponsorResource\Pages\CreateSponsor;
+use App\Filament\Resources\SponsorResource\Pages\EditSponsor;
+use App\Filament\Resources\SponsorResource\Pages\ListSponsors;
+use App\Filament\Resources\SponsorResource\Pages\ViewSponsor;
 use App\Models\Sponsor;
-use Filament\Forms;
-use Filament\Forms\Form;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -17,33 +31,33 @@ class SponsorResource extends Resource
 {
     protected static ?string $model = Sponsor::class;
 
-    protected static ?string $navigationIcon = 'flex-cash-bag-share';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-cash-bag-share';
 
-    protected static ?string $navigationGroup = 'System';
+    protected static string|\UnitEnum|null $navigationGroup = 'System';
 
     protected static ?int $navigationSort = 110;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\TextInput::make('name'),
-                Forms\Components\TextInput::make('display_name'),
-                Forms\Components\Select::make('user_id')
+        return $schema
+            ->components([
+                TextInput::make('name'),
+                TextInput::make('display_name'),
+                Select::make('user_id')
                     ->relationship('user', 'name')
                     ->label('User')
                     ->placeholder('Select a user'),
-                Forms\Components\Select::make('tier_id')
+                Select::make('tier_id')
                     ->relationship('tier', 'name')
                     ->label('Sponsorship tier')
                     ->reactive(),
-                Forms\Components\Toggle::make('active')->columnSpan(2),
-                Forms\Components\Fieldset::make('Gold / Platinum Perks')
+                Toggle::make('active')->columnSpan(2),
+                Fieldset::make('Gold / Platinum Perks')
                     ->schema([
-                        Forms\Components\TextInput::make('link'),
-                        Forms\Components\SpatieMediaLibraryFileUpload::make('logo')->collection('logo'),
+                        TextInput::make('link'),
+                        SpatieMediaLibraryFileUpload::make('logo')->collection('logo'),
                     ])
-                    ->hidden(fn (\Filament\Forms\Get $get) => ! in_array($get('sponsor_tier_id'), ['6330679', '6330702'])),
+                    ->hidden(fn (Get $get) => ! in_array($get('sponsor_tier_id'), ['6330679', '6330702'])),
             ]);
     }
 
@@ -55,7 +69,7 @@ class SponsorResource extends Resource
             ])
             ->defaultGroup('tier.name')
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->getStateUsing(fn (Model $record) => $record->formattedName)
                     ->description(fn (Model $record) => $record->email)
                     ->searchable(query: function (Builder $query, string $search): Builder {
@@ -68,35 +82,35 @@ class SponsorResource extends Resource
                     ->icon(fn (Model $record) => $record->requiresAttention ? 'flex-alert-diamond' : '')
                     ->iconPosition('after')
                     ->color(fn (Model $record) => $record->requiresAttention ? 'danger' : ''),
-                Tables\Columns\TextColumn::make('tier.name'),
-                Tables\Columns\IconColumn::make('active')
+                TextColumn::make('tier.name'),
+                IconColumn::make('active')
                     ->boolean()
                     ->trueIcon('flex-check-square')
                     ->falseIcon('flex-delete-square'),
             ])
             ->filters([
-                Tables\Filters\TernaryFilter::make('active')->default(),
-                Tables\Filters\SelectFilter::make('tier')
+                TernaryFilter::make('active')->default(),
+                SelectFilter::make('tier')
                     ->relationship('tier', 'name')
                     ->multiple()
                     ->label('Sponsorship tier'),
-                Tables\Filters\Filter::make('requires_attention')
+                Filter::make('requires_attention')
                     ->toggle()
                     ->query(fn (Builder $query) => $query->attentionRequired()),
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make()
+            ->recordActions([
+                ViewAction::make()
                     ->icon('flex-eye')
                     ->size('md')
                     ->iconButton()
                     ->color('gray'),
-                Tables\Actions\EditAction::make()
+                EditAction::make()
                     ->icon('flex-edit-circle')
                     ->size('md')
                     ->iconButton()
                     ->color('gray'),
             ])
-            ->bulkActions([]);
+            ->toolbarActions([]);
     }
 
     public static function getRelations(): array
@@ -109,10 +123,10 @@ class SponsorResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListSponsors::route('/'),
-            'create' => Pages\CreateSponsor::route('/create'),
-            'view' => Pages\ViewSponsor::route('/{record}'),
-            'edit' => Pages\EditSponsor::route('/{record}/edit'),
+            'index' => ListSponsors::route('/'),
+            'create' => CreateSponsor::route('/create'),
+            'view' => ViewSponsor::route('/{record}'),
+            'edit' => EditSponsor::route('/{record}/edit'),
         ];
     }
 

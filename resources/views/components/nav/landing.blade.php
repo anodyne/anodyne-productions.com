@@ -44,7 +44,7 @@
         <div
           x-menu:items
           x-transition.origin.top.right
-          class="absolute top-full right-0 mt-3 -mr-0.5 w-60 origin-top-right divide-y divide-slate-100 dark:divide-slate-600/30 rounded-lg bg-white text-sm font-medium text-slate-900 shadow-md ring-1 ring-slate-900/5 focus:outline-none sm:-mr-1.5"
+          class="absolute top-full right-0 mt-3 -mr-0.5 w-60 origin-top-right divide-y divide-slate-100 dark:divide-slate-600/30 rounded-lg bg-white text-sm font-medium text-slate-900 shadow-md ring-1 ring-slate-900/5 focus:outline-hidden sm:-mr-1.5"
           x-cloak
         >
           <p class="truncate py-3 px-5" role="none">

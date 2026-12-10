@@ -3,29 +3,29 @@
 namespace App\Filament\Resources;
 
 use App\Enums\ReleaseSeverity;
-use App\Filament\Resources\ReleaseResource\Pages;
+use App\Filament\Resources\ReleaseResource\Pages\CreateRelease;
+use App\Filament\Resources\ReleaseResource\Pages\EditRelease;
+use App\Filament\Resources\ReleaseResource\Pages\ListReleases;
+use App\Filament\Resources\ReleaseResource\Pages\ViewRelease;
 use App\Models\Release;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Grid as FormGrid;
 use Filament\Forms\Components\MarkdownEditor;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
-use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\IconEntry;
-use Filament\Infolists\Components\Section as InfolistSection;
-use Filament\Infolists\Components\Split;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\TextEntry\TextEntrySize;
 use Filament\Infolists\Components\ViewEntry;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -38,18 +38,18 @@ class ReleaseResource extends Resource
 {
     protected static ?string $model = Release::class;
 
-    protected static ?string $navigationIcon = 'flex-cloud-wifi';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-cloud-wifi';
 
     protected static bool $isGloballySearchable = false;
 
-    protected static ?string $navigationGroup = 'Nova';
+    protected static string|\UnitEnum|null $navigationGroup = 'Nova';
 
     protected static ?int $navigationSort = 50;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->schema([
                         TextInput::make('version')
@@ -73,7 +73,7 @@ class ReleaseResource extends Resource
                             ->columnSpan(1),
                         MarkdownEditor::make('notes')->columnSpanFull(),
                         MarkdownEditor::make('details')->columnSpanFull(),
-                        FormGrid::make()->schema([
+                        Grid::make()->schema([
                             TagsInput::make('tags')
                                 ->suggestions([
                                     'Security',
@@ -98,13 +98,13 @@ class ReleaseResource extends Resource
             ]);
     }
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function infolist(Schema $schema): Schema
     {
-        return $infolist->schema([
+        return $schema->components([
             Grid::make(3)->schema([
                 Grid::make(1)
                     ->schema([
-                        InfolistSection::make()
+                        Section::make()
                             ->heading('Release info')
                             ->icon('flex-cloud-wifi')
                             ->iconColor('primary')
@@ -117,7 +117,7 @@ class ReleaseResource extends Resource
                                     ->view('filament.infolists.entries.stat'),
                                 TextEntry::make('notes')
                                     ->hiddenLabel()
-                                    ->size(TextEntrySize::Large)
+                                    ->size(TextSize::Large)
                                     ->markdown()
                                     ->prose(),
                                 TextEntry::make('tags')
@@ -130,7 +130,7 @@ class ReleaseResource extends Resource
                                     ->openUrlInNewTab()
                                     ->visible(fn (Release $record): bool => filled($record->upgrade_guide_link)),
                             ]),
-                        InfolistSection::make()
+                        Section::make()
                             ->heading('Release details')
                             ->icon('flex-list-check')
                             ->iconColor('primary')
@@ -145,7 +145,7 @@ class ReleaseResource extends Resource
                     ->columnSpan(2),
                 Grid::make(1)
                     ->schema([
-                        InfolistSection::make()
+                        Section::make()
                             ->heading('Metadata')
                             ->icon('flex-info-circle')
                             ->iconColor('gray')
@@ -156,7 +156,7 @@ class ReleaseResource extends Resource
                                 TextEntry::make('releaseSeries.name')
                                     ->label('Release series'),
                                 TextEntry::make('severity')->badge(),
-                                Split::make([
+                                Flex::make([
                                     IconEntry::make('published')
                                         ->hiddenLabel()
                                         ->trueColor('success')
@@ -233,7 +233,7 @@ class ReleaseResource extends Resource
                     ->relationship('releaseSeries', 'name')
                     ->label('Release series'),
             ])
-            ->actions([
+            ->recordActions([
                 ViewAction::make()
                     ->icon('flex-eye')
                     ->size('md')
@@ -256,10 +256,10 @@ class ReleaseResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListReleases::route('/'),
-            'create' => Pages\CreateRelease::route('/create'),
-            'view' => Pages\ViewRelease::route('/{record}'),
-            'edit' => Pages\EditRelease::route('/{record}/edit'),
+            'index' => ListReleases::route('/'),
+            'create' => CreateRelease::route('/create'),
+            'view' => ViewRelease::route('/{record}'),
+            'edit' => EditRelease::route('/{record}/edit'),
         ];
     }
 

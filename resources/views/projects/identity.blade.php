@@ -30,7 +30,7 @@
 
     <div class="divide-y-2 divide-white rounded-2xl overflow-hidden shadow-lg">
         <div class="flex space-x-8 text-white font-bold tracking-tight text-2xl">
-            <div class="flex justify-between flex-1 p-6 bg-gradient-to-r from-orange-500 to-amber-500">
+            <div class="flex justify-between flex-1 p-6 bg-linear-to-r/srgb from-orange-500 to-amber-500">
                 <span>Sango Red</span>
                 <span>Radiant Yellow</span>
             </div>

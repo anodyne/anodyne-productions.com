@@ -9,5 +9,5 @@ class AddonDownloads extends Widget
 {
     public ?Model $record = null;
 
-    protected static string $view = 'filament.resources.addon-resource.widgets.addon-downloads';
+    protected string $view = 'filament.resources.addon-resource.widgets.addon-downloads';
 }

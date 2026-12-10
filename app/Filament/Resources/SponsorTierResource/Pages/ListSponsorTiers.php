@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\SponsorTierResource\Pages;
 
 use App\Filament\Resources\SponsorTierResource;
-use Filament\Pages\Actions;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListSponsorTiers extends ListRecords
@@ -13,7 +13,7 @@ class ListSponsorTiers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 

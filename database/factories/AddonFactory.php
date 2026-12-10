@@ -13,7 +13,7 @@ class AddonFactory extends Factory
     public function definition()
     {
         return [
-            'name' => str($this->faker->words(3, true))->title(),
+            'name' => (string) str($this->faker->words(3, true))->title(),
             'description' => $this->faker->paragraph,
             'type' => $this->faker->randomElement(AddonType::cases()),
             'rating' => $this->faker->randomFloat(1, 1, 5),

@@ -5,9 +5,9 @@ declare(strict_types=1);
 use App\Filament\Resources\ReleaseResource;
 use App\Filament\Resources\ReleaseResource\Pages\ListReleases;
 use App\Models\Release;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;

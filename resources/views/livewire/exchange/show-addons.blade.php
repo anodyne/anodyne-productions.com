@@ -7,7 +7,7 @@
                         @svg('fluent-search', 'h-5 w-5 text-gray-400')
                     </x-slot>
 
-                    <input type="text" wire:model.live="filters.search" class="appearance-none bg-transparent border-none p-0 focus:outline-none focus:ring-0 block w-ful text-sm" placeholder="Find an add-on...">
+                    <input type="text" wire:model.live="filters.search" class="appearance-none bg-transparent border-none p-0 focus:outline-hidden focus:ring-0 block w-ful text-sm" placeholder="Find an add-on...">
 
                     @if ($filters['search'])
                         <x-slot name="trailingAddOn">
@@ -80,7 +80,7 @@
 
             <ul class="space-y-1.5">
                 <li class="relative px-2">
-                    <button class="flex items-center focus:outline-none focus:ring-0 rounded px-1 py-1 {{ $filters['rating'] === 4 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 4)">
+                    <button class="flex items-center focus:outline-hidden focus:ring-0 rounded-sm px-1 py-1 {{ $filters['rating'] === 4 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 4)">
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
@@ -90,7 +90,7 @@
                     </button>
                 </li>
                 <li class="relative px-2">
-                    <button class="flex items-center focus:outline-none focus:ring-0 rounded px-1 py-1 {{ $filters['rating'] === 3 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 3)">
+                    <button class="flex items-center focus:outline-hidden focus:ring-0 rounded-sm px-1 py-1 {{ $filters['rating'] === 3 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 3)">
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
@@ -100,7 +100,7 @@
                     </button>
                 </li>
                 <li class="relative px-2">
-                    <button class="flex items-center focus:outline-none focus:ring-0 rounded px-1 py-1 {{ $filters['rating'] === 2 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 2)">
+                    <button class="flex items-center focus:outline-hidden focus:ring-0 rounded-sm px-1 py-1 {{ $filters['rating'] === 2 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 2)">
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-gray-400')
@@ -110,7 +110,7 @@
                     </button>
                 </li>
                 <li class="relative px-2">
-                    <button class="flex items-center focus:outline-none focus:ring-0 rounded px-1 py-1 {{ $filters['rating'] === 1 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 1)">
+                    <button class="flex items-center focus:outline-hidden focus:ring-0 rounded-sm px-1 py-1 {{ $filters['rating'] === 1 ? 'bg-gray-200' : false }}" wire:click="$set('filters.rating', 1)">
                         @svg('fluent-star-filled', 'h-5 w-5 text-amber-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-gray-400')
                         @svg('fluent-star-filled', 'h-5 w-5 text-gray-400')
@@ -203,7 +203,7 @@
                                 <x-slot name="footer">
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center space-x-3">
-                                            <div class="squircle overflow-hidden ring ring-white bg-white">
+                                            <div class="squircle overflow-hidden ring-3 ring-white bg-white">
                                                 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.6&w=256&h=256&q=80" alt="" class="h-10 w-10">
                                             </div>
                                             <span class="text-gray-700 font-medium">{{ $addon->user->name }}</span>

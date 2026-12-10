@@ -4,7 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Enums\AddonType;
 use App\Models\Addon;
-use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
 
@@ -23,8 +23,8 @@ class LatestUpdates extends BaseWidget
                     ->limit(10)
             )
             ->columns([
-                Tables\Columns\TextColumn::make('name')->description(fn (Addon $record) => $record->user->name),
-                Tables\Columns\TextColumn::make('type')
+                TextColumn::make('name')->description(fn (Addon $record) => $record->user->name),
+                TextColumn::make('type')
                     ->badge()
                     ->color(fn (Addon $record): ?string => $record->type->badgeColor()),
                 // ->colors([
@@ -33,8 +33,8 @@ class LatestUpdates extends BaseWidget
                 //     // 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400' => AddonType::Genre->value,
                 //     'ring-1 ring-amber-300 bg-amber-400/10 text-amber-500 dark:ring-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400' => AddonType::Rank->value,
                 // ]),
-                Tables\Columns\TextColumn::make('latestVersion.version')->label('Version'),
-                Tables\Columns\TextColumn::make('updated_at')->label('Updated')->since(),
+                TextColumn::make('latestVersion.version')->label('Version'),
+                TextColumn::make('updated_at')->label('Updated')->since(),
             ])
             ->heading('Latest add-on updates');
     }

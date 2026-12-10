@@ -4,27 +4,32 @@ namespace App\Filament\Resources;
 
 use App\Enums\AddonType;
 use App\Enums\LinkType;
-use App\Filament\Resources\AddonResource\Pages;
-use App\Filament\Resources\AddonResource\RelationManagers;
+use App\Filament\Resources\AddonResource\Pages\CreateAddon;
+use App\Filament\Resources\AddonResource\Pages\EditAddon;
+use App\Filament\Resources\AddonResource\Pages\ListAddons;
+use App\Filament\Resources\AddonResource\Pages\ViewAddon;
+use App\Filament\Resources\AddonResource\RelationManagers\CompatibilityRelationManager;
+use App\Filament\Resources\AddonResource\RelationManagers\QuestionsRelationManager;
+use App\Filament\Resources\AddonResource\RelationManagers\ReviewsRelationManager;
+use App\Filament\Resources\AddonResource\RelationManagers\VersionsRelationManager;
 use App\Models\Addon;
-use Filament\Forms\Components\Group as FormGroup;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Components\Tabs;
-use Filament\Forms\Components\Tabs\Tab;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Support\Enums\ActionSize;
-use Filament\Tables\Actions\ActionGroup;
-use Filament\Tables\Actions\CreateAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ForceDeleteAction;
-use Filament\Tables\Actions\RestoreAction;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\Size;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -44,9 +49,9 @@ class AddonResource extends Resource
 
     protected static ?string $modelLabel = 'add-on';
 
-    protected static ?string $navigationIcon = 'flex-application-add';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-application-add';
 
-    protected static ?string $navigationGroup = 'Add-ons';
+    protected static string|\UnitEnum|null $navigationGroup = 'Add-ons';
 
     protected static ?string $navigationLabel = 'Add-ons';
 
@@ -54,10 +59,10 @@ class AddonResource extends Resource
 
     protected static ?string $breadcrumb = 'Add-Ons';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Tabs::make('Add-on')->tabs([
                     Tab::make('Basic info')->schema(self::getFormSchema()),
                     Tab::make('Links')->schema(self::getFormSchema('links')),
@@ -122,7 +127,7 @@ class AddonResource extends Resource
                 TernaryFilter::make('published'),
                 TrashedFilter::make(),
             ])
-            ->actions([
+            ->recordActions([
                 EditAction::make(),
                 ActionGroup::make([
                     DeleteAction::make()
@@ -135,7 +140,7 @@ class AddonResource extends Resource
                         ->grouped()
                         ->successNotificationTitle('Add-on restored'),
                 ])
-                    ->size(ActionSize::ExtraLarge)
+                    ->size(Size::ExtraLarge)
                     ->color('gray'),
             ])
             ->emptyStateHeading('No add-ons found')
@@ -149,20 +154,20 @@ class AddonResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\VersionsRelationManager::class,
-            RelationManagers\QuestionsRelationManager::class,
-            RelationManagers\ReviewsRelationManager::class,
-            RelationManagers\CompatibilityRelationManager::class,
+            VersionsRelationManager::class,
+            QuestionsRelationManager::class,
+            ReviewsRelationManager::class,
+            CompatibilityRelationManager::class,
         ];
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListAddons::route('/'),
-            'create' => Pages\CreateAddon::route('/create'),
-            'view' => Pages\ViewAddon::route('/{record}'),
-            'edit' => Pages\EditAddon::route('/{record}/edit'),
+            'index' => ListAddons::route('/'),
+            'create' => CreateAddon::route('/create'),
+            'view' => ViewAddon::route('/{record}'),
+            'edit' => EditAddon::route('/{record}/edit'),
         ];
     }
 
@@ -190,7 +195,7 @@ class AddonResource extends Resource
                     ->columns(1),
             ],
             'previews' => [
-                FormGroup::make([
+                \Filament\Schemas\Components\Group::make([
                     SpatieMediaLibraryFileUpload::make('primary-preview')
                         ->label('Primary preview image')
                         ->collection('primary-preview')
@@ -211,7 +216,7 @@ class AddonResource extends Resource
                     ->columnSpanFull(),
             ],
             'static-previews' => [
-                FormGroup::make([
+                \Filament\Schemas\Components\Group::make([
                     SpatieMediaLibraryFileUpload::make('primary-preview')
                         ->label('Primary preview image')
                         ->collection('primary-preview')
@@ -272,7 +277,7 @@ class AddonResource extends Resource
                     ]),
             ],
             default => [
-                FormGroup::make([
+                \Filament\Schemas\Components\Group::make([
                     TextInput::make('name')
                         ->required()
                         ->columnSpan(1),

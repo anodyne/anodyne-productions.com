@@ -1,5 +1,5 @@
 <div class="sm:rounded-xl ring-1 ring-slate-900/5">
-    <div class="sm:rounded-t-xl bg-gradient-to-b from-white to-[#FBFBFB]">
+    <div class="sm:rounded-t-xl bg-linear-to-b/srgb from-white to-[#FBFBFB]">
         <div class="py-2.5 grid items-center px-4 gap-6" style="grid-template-columns: 2.625rem 1fr 2.625rem;">
             <div class="flex items-center">
                 <div class="w-2.5 h-2.5 rounded-full bg-[#EC6A5F]"></div>

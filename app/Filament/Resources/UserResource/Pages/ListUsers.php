@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Filament\Resources\UserResource;
-use Filament\Pages\Actions;
+use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Tables;
 
 class ListUsers extends ListRecords
 {
@@ -14,16 +14,16 @@ class ListUsers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 
     protected function getTableEmptyStateActions(): array
     {
         return [
-            Tables\Actions\Action::make('create')
+            Action::make('create')
                 ->label('New user')
-                ->url(route('filament.resources.users.create'))
+                ->url(UserResource::getUrl('create'))
                 ->button()
                 ->size('md'),
         ];

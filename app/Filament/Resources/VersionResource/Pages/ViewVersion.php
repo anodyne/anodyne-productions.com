@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\VersionResource\Pages;
 
 use App\Filament\Resources\VersionResource;
-use Filament\Pages\Actions;
+use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewVersion extends ViewRecord
@@ -13,7 +13,7 @@ class ViewVersion extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\EditAction::make(),
+            EditAction::make(),
         ];
     }
 }

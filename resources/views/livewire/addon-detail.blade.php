@@ -3,7 +3,7 @@
     <div class="lg:grid lg:grid-cols-7 lg:grid-rows-1 lg:gap-x-8 lg:gap-y-10 xl:gap-x-16">
         <!-- Product image -->
         <div class="lg:col-span-4 lg:row-end-1" x-data="{ image: 0 }">
-            <div class="aspect-w-4 aspect-h-3 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+            <div class="relative aspect-4/3 *:absolute *:inset-0 *:size-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
                 @if ($addon->getMedia('primary-preview')->count() === 1)
                     <img
                         src="{{ $addon->getFirstTemporaryUrl(now()->addMinutes(5), 'primary-preview') }}"
@@ -35,7 +35,7 @@
                 <div class="grid grid-cols-5 gap-6 mt-6 px-1.5">
                     <button
                         type="button"
-                        class="aspect-w-4 aspect-h-3 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800"
+                        class="relative aspect-4/3 *:absolute *:inset-0 *:size-full overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800"
                         :class="{ 'ring-2 ring-purple-500 ring-offset-4 ring-offset-white dark:ring-offset-slate-900': image === 0 }"
                         x-on:click="image = 0"
                     >
@@ -45,7 +45,7 @@
                     @foreach ($addon->getMedia('additional-previews') as $preview)
                         <button
                             type="button"
-                            class="aspect-w-4 aspect-h-3 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800"
+                            class="relative aspect-4/3 *:absolute *:inset-0 *:size-full overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800"
                             :class="{ 'ring-2 ring-purple-500 ring-offset-4 ring-offset-white dark:ring-offset-slate-900': image === {{ $loop->iteration }} }"
                             x-on:click="image = {{ $loop->iteration }}"
                         >
@@ -401,7 +401,7 @@
                                             <dt class="flex flex-1 items-center">
                                                 <p class="w-3 font-medium text-slate-700 dark:text-slate-300">{{ $r }}<span class="sr-only"> star reviews</span></p>
                                                 <div aria-hidden="true" class="ml-1 flex flex-1 items-center">
-                                                    <svg class="h-5 w-5 flex-shrink-0 text-amber-400 dark:text-amber-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                    <svg class="h-5 w-5 shrink-0 text-amber-400 dark:text-amber-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                                         <path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd" />
                                                     </svg>
 

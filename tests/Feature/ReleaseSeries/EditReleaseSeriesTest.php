@@ -86,14 +86,14 @@ describe('staff user', function () {
         get(ReleaseSeriesResource::getUrl('edit', [
             'record' => $this->series,
         ]))
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot fill form with release series data', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot update a release series', function () {
@@ -102,7 +102,7 @@ describe('staff user', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(ReleaseSeries::class, [
             'id' => $this->series->id,
@@ -115,7 +115,7 @@ describe('staff user', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseHas(ReleaseSeries::class, [
             'id' => $this->series->id,
@@ -130,14 +130,14 @@ describe('standard user', function () {
         get(ReleaseSeriesResource::getUrl('edit', [
             'record' => $this->series,
         ]))
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot fill form with release series data', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot update a release series', function () {
@@ -146,7 +146,7 @@ describe('standard user', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(ReleaseSeries::class, [
             'id' => $this->series->id,
@@ -159,7 +159,7 @@ describe('standard user', function () {
         livewire(EditReleaseSeries::class, [
             'record' => $this->series->getKey(),
         ])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseHas(ReleaseSeries::class, [
             'id' => $this->series->id,

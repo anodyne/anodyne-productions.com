@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\SponsorResource\Pages;
 
 use App\Filament\Resources\SponsorResource;
-use Filament\Pages\Actions;
+use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Tables;
 
 class ListSponsors extends ListRecords
 {
@@ -14,16 +14,16 @@ class ListSponsors extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 
     protected function getTableEmptyStateActions(): array
     {
         return [
-            Tables\Actions\Action::make('create')
+            Action::make('create')
                 ->label('New sponsor')
-                ->url(route('filament.resources.sponsors.create'))
+                ->url(SponsorResource::getUrl('create'))
                 ->button()
                 ->size('md'),
         ];

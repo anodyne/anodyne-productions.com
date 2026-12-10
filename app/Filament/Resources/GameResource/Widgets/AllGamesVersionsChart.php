@@ -7,9 +7,9 @@ use Filament\Widgets\ChartWidget;
 
 class AllGamesVersionsChart extends ChartWidget
 {
-    protected static ?string $heading = 'Installed versions';
+    protected ?string $heading = 'Installed versions';
 
-    protected static ?string $pollingInterval = null;
+    protected ?string $pollingInterval = null;
 
     protected function getType(): string
     {

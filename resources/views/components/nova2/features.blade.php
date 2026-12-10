@@ -46,7 +46,7 @@
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <img src="/images/nova2-app-admin.png" alt="App screenshot" class="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-slate-900/10" width="3072" height="1800">
       <div class="relative" aria-hidden="true">
-        <div class="absolute -inset-x-20 bottom-0 bg-gradient-to-t from-slate-50 pt-[7%]"></div>
+        <div class="absolute -inset-x-20 bottom-0 bg-linear-to-t/srgb from-slate-50 pt-[7%]"></div>
       </div>
     </div>
   </div>

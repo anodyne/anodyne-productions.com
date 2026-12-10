@@ -3,15 +3,18 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\SponsorshipTierResource\RelationManagers\SponsorsRelationManager;
-use App\Filament\Resources\SponsorTierResource\Pages;
+use App\Filament\Resources\SponsorTierResource\Pages\CreateSponsorTier;
+use App\Filament\Resources\SponsorTierResource\Pages\EditSponsorTier;
+use App\Filament\Resources\SponsorTierResource\Pages\ListSponsorTiers;
+use App\Filament\Resources\SponsorTierResource\Pages\ViewSponsorTier;
 use App\Models\SponsorTier;
-use Filament\Infolists\Components\Section;
+use Filament\Actions\Action;
+use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Infolist;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Artisan;
@@ -23,15 +26,15 @@ class SponsorTierResource extends Resource
 
     protected static ?string $modelLabel = 'Sponsorship Tiers';
 
-    protected static ?string $navigationIcon = 'flex-bill-dollar';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-bill-dollar';
 
-    protected static ?string $navigationGroup = 'System';
+    protected static string|\UnitEnum|null $navigationGroup = 'System';
 
     protected static ?int $navigationSort = 100;
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function infolist(Schema $schema): Schema
     {
-        return $infolist->schema([
+        return $schema->components([
             Section::make()->schema([
                 TextEntry::make('name'),
                 TextEntry::make('external_id')->label('Patreon ID'),
@@ -52,7 +55,7 @@ class SponsorTierResource extends Resource
                     ->counts('sponsors')
                     ->label('# of sponsors'),
             ])
-            ->actions([
+            ->recordActions([
                 ViewAction::make()
                     ->icon('flex-eye')
                     ->size('md')
@@ -82,10 +85,10 @@ class SponsorTierResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListSponsorTiers::route('/'),
-            'create' => Pages\CreateSponsorTier::route('/create'),
-            'view' => Pages\ViewSponsorTier::route('/{record}'),
-            'edit' => Pages\EditSponsorTier::route('/{record}/edit'),
+            'index' => ListSponsorTiers::route('/'),
+            'create' => CreateSponsorTier::route('/create'),
+            'view' => ViewSponsorTier::route('/{record}'),
+            'edit' => EditSponsorTier::route('/{record}/edit'),
         ];
     }
 }

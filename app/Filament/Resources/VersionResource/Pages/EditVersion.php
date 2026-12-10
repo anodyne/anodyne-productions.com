@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\VersionResource\Pages;
 
 use App\Filament\Resources\VersionResource;
-use Filament\Pages\Actions;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditVersion extends EditRecord
@@ -13,8 +14,8 @@ class EditVersion extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\ViewAction::make(),
-            Actions\DeleteAction::make(),
+            ViewAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

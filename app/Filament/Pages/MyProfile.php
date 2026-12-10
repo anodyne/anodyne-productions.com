@@ -9,9 +9,9 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -25,14 +25,14 @@ class MyProfile extends Page implements HasForms
 
     public User $user;
 
-    protected static ?string $navigationIcon = 'flex-user-square';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-user-square';
 
-    protected static string $view = 'filament.pages.my-profile';
+    protected string $view = 'filament.pages.my-profile';
 
-    public function editInfoForm(Form $form): Form
+    public function editInfoForm(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('name')->required(),
                 TextInput::make('email')->required(),
                 TextInput::make('username')
@@ -57,10 +57,10 @@ class MyProfile extends Page implements HasForms
         Notification::make()->title('User info updated')->success()->send();
     }
 
-    public function changePasswordForm(Form $form): Form
+    public function changePasswordForm(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('password')
                     ->required()
                     ->password()
@@ -79,7 +79,7 @@ class MyProfile extends Page implements HasForms
 
     public function updatePassword()
     {
-        $this->user->update($this->changePasswordForm->getState('password'));
+        $this->user->update($this->changePasswordForm->getState());
 
         Notification::make()->title('Password updated')->success()->send();
 

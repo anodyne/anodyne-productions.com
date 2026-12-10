@@ -5,9 +5,9 @@ declare(strict_types=1);
 use App\Filament\Resources\ProductResource;
 use App\Filament\Resources\ProductResource\Pages\ListProducts;
 use App\Models\Product;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
@@ -82,7 +82,7 @@ describe('staff user', function () {
             ->assertTableColumnExists('name')
             ->assertTableColumnExists('addons_count')
             ->assertTableColumnExists('versions_count')
-            ->assertTableColumnDoesNotExist('published')
+            ->assertTableColumnHidden('published')
             ->assertCanSeeTableRecords($products)
             ->assertTableActionVisible(ViewAction::class, $products->first())
             ->assertTableActionHidden(EditAction::class, $products->first())

@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\ReleaseSeriesResource\Pages;
 
 use App\Filament\Resources\ReleaseSeriesResource;
-use Filament\Pages\Actions;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListReleaseSeries extends ListRecords
@@ -13,7 +13,7 @@ class ListReleaseSeries extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 

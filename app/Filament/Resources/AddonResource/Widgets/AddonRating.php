@@ -9,5 +9,5 @@ class AddonRating extends Widget
 {
     public ?Model $record = null;
 
-    protected static string $view = 'filament.resources.addon-resource.widgets.addon-rating';
+    protected string $view = 'filament.resources.addon-resource.widgets.addon-rating';
 }

@@ -3,14 +3,14 @@
 namespace App\Filament\Resources\AddonResource\RelationManagers;
 
 use App\Models\Question;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions\CreateAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\TernaryFilter;
@@ -23,10 +23,10 @@ class QuestionsRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'question';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Textarea::make('question')
                     ->required()
                     ->rows(2)
@@ -57,7 +57,7 @@ class QuestionsRelationManager extends RelationManager
                     ->button()
                     ->successNotificationTitle('New add-on question created'),
             ])
-            ->actions([
+            ->recordActions([
                 EditAction::make()
                     ->successNotificationTitle('Add-on question updated'),
                 DeleteAction::make()

@@ -6,7 +6,7 @@
 ])
 
 <div
-  class="fixed top-0 z-40 w-full backdrop-blur-sm dark:backdrop-blur flex-none transition-colors duration-500 lg:z-50 lg:border-b lg:border-slate-900/10 dark:border-slate-50/[0.06] bg-white/[var(--bg-opacity-light)] dark:bg-slate-900/[var(--bg-opacity-dark)]"
+  class="fixed top-0 z-40 w-full backdrop-blur-xs dark:backdrop-blur-sm flex-none transition-colors duration-500 lg:z-50 lg:border-b lg:border-slate-900/10 dark:border-slate-50/[0.06] bg-white/[var(--bg-opacity-light)] dark:bg-slate-900/[var(--bg-opacity-dark)]"
   style="--bg-opacity-light:0.5; --bg-opacity-dark:0.2;"
 >
   <div class="max-w-8xl mx-auto">
@@ -189,7 +189,7 @@
             <div class="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-900/5 overflow-hidden">
               <div class="flex items-center justify-between">
                 <label for="theme" class="text-slate-700 font-normal dark:text-slate-400">Switch theme</label>
-                <div class="relative flex items-center ring-1 ring-slate-900/10 rounded-lg shadow-sm p-2 text-slate-700 font-semibold bg-white dark:bg-slate-600 dark:ring-0 dark:highlight-white/5 dark:text-slate-200">
+                <div class="relative flex items-center ring-1 ring-slate-900/10 rounded-lg shadow-xs p-2 text-slate-700 font-semibold bg-white dark:bg-slate-600 dark:ring-0 dark:highlight-white/5 dark:text-slate-200">
                   @svg('flex-weather-sun', 'w-5 h-5 mr-2 dark:hidden')
                   @svg('flex-weather-moon', 'w-5 h-5 mr-2 hidden dark:block')
 
@@ -234,7 +234,7 @@
               x-cloak
             >
               <!-- Overlay -->
-              <div x-dialog:overlay x-transition.opacity class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur"></div>
+              <div x-dialog:overlay x-transition.opacity class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
 
               <!-- Panel -->
               <div class="fixed inset-y-0 left-0 w-4/5 lg:max-w-lg lg:w-full">
@@ -251,7 +251,7 @@
                   <div class="h-full flex flex-col justify-between bg-white dark:bg-slate-800 shadow-md overflow-y-auto">
                     <!-- Close Button -->
                     <div class="absolute top-0 right-0 pt-6 pr-6">
-                      <button type="button" @click="$dialog.close()" class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-2 text-slate-600 dark:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 z-10">
+                      <button type="button" @click="$dialog.close()" class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-2 text-slate-600 dark:text-slate-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 z-10">
                         <span class="sr-only">Close slideover</span>
 
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

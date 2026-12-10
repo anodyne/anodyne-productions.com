@@ -4,34 +4,33 @@ namespace App\Filament\Resources;
 
 use App\Enums\GameGenre;
 use App\Enums\GameStatus;
-use App\Filament\Resources\GameResource\Pages;
+use App\Filament\Resources\GameResource\Pages\CreateGame;
+use App\Filament\Resources\GameResource\Pages\EditGame;
+use App\Filament\Resources\GameResource\Pages\ListGames;
+use App\Filament\Resources\GameResource\Pages\ViewGame;
 use App\Models\Game;
 use App\Models\GameUpdate;
 use Carbon\Carbon;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Grid as FormGrid;
 use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\Section as FormSection;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
-use Filament\Infolists\Components\Actions\Action as InfolistAction;
-use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\KeyValueEntry;
 use Filament\Infolists\Components\RepeatableEntry;
-use Filament\Infolists\Components\Section;
-use Filament\Infolists\Components\Split;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\TextEntry\TextEntrySize;
 use Filament\Infolists\Components\ViewEntry;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -49,18 +48,18 @@ class GameResource extends Resource
 {
     protected static ?string $model = Game::class;
 
-    protected static ?string $navigationIcon = 'flex-game-controller';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-game-controller';
 
-    protected static ?string $navigationGroup = 'Nova';
+    protected static string|\UnitEnum|null $navigationGroup = 'Nova';
 
     protected static ?int $navigationSort = 30;
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema([
-            FormSection::make()
+        return $schema->components([
+            Section::make()
                 ->schema([
                     TextInput::make('name'),
                     Select::make('genre')
@@ -78,9 +77,9 @@ class GameResource extends Resource
                 ->columns(2)
                 ->columnSpanFull(),
 
-            FormSection::make()
+            Section::make()
                 ->schema([
-                    FormGrid::make()
+                    Grid::make()
                         ->relationship('release')
                         ->schema([
                             TextInput::make('version')->label('Nova version'),
@@ -93,7 +92,7 @@ class GameResource extends Resource
                 ->columns(2)
                 ->columnSpanFull(),
 
-            FormSection::make()
+            Section::make()
                 ->schema([
                     DatePicker::make('nova_installed_at')->label('Initial install'),
                     DatePicker::make('nova_updated_at')->label('Last update'),
@@ -101,7 +100,7 @@ class GameResource extends Resource
                 ->columns(2)
                 ->columnSpanFull(),
 
-            FormSection::make()
+            Section::make()
                 ->schema([
                     KeyValue::make('custom_properties'),
                 ])
@@ -109,9 +108,9 @@ class GameResource extends Resource
         ]);
     }
 
-    public static function infolist(InfoList $infolist): Infolist
+    public static function infolist(Schema $schema): Schema
     {
-        return $infolist->schema([
+        return $schema->components([
             Grid::make(3)->schema([
                 Grid::make(1)
                     ->schema([
@@ -310,23 +309,23 @@ class GameResource extends Resource
                                 RepeatableEntry::make('updateHistory')
                                     ->hiddenLabel()
                                     ->schema([
-                                        Split::make([
+                                        Flex::make([
                                             TextEntry::make('previousRelease.version')
                                                 ->hiddenLabel()
-                                                ->size(TextEntrySize::Medium)
+                                                ->size(TextSize::Medium)
                                                 ->weight(FontWeight::SemiBold)
                                                 ->state(fn (GameUpdate $record): Htmlable => new HtmlString('<span class="tabular-nums">'.$record->previousRelease?->version.'</span>'))
                                                 ->grow(false)
                                                 ->hidden(fn (GameUpdate $record): bool => blank($record->previousRelease)),
                                             TextEntry::make('arrow')
                                                 ->hiddenLabel()
-                                                ->size(TextEntrySize::Large)
+                                                ->size(TextSize::Large)
                                                 ->state(fn (): Htmlable => new HtmlString('&rarr;'))
                                                 ->hidden(fn (GameUpdate $record): bool => blank($record->previousRelease))
                                                 ->grow(false),
                                             TextEntry::make('release.version')
                                                 ->hiddenLabel()
-                                                ->size(TextEntrySize::Medium)
+                                                ->size(TextSize::Medium)
                                                 ->weight(FontWeight::SemiBold)
                                                 ->state(fn (GameUpdate $record): Htmlable => new HtmlString('<span class="tabular-nums">'.$record->release->version.'</span>'))
                                                 ->grow(true),
@@ -348,7 +347,7 @@ class GameResource extends Resource
                             ->icon('flex-browser-alert')
                             ->iconColor('gray')
                             ->headerActions([
-                                InfolistAction::make('resetStatus')
+                                Action::make('resetStatus')
                                     ->requiresConfirmation()
                                     ->label('Reset status')
                                     ->link()
@@ -581,7 +580,7 @@ class GameResource extends Resource
                         blank: fn (Builder $query) => $query
                     ),
             ])
-            ->actions([
+            ->recordActions([
                 Action::make('linkToGame')
                     ->icon('flex-share')
                     ->color('gray')
@@ -594,10 +593,10 @@ class GameResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListGames::route('/'),
-            'create' => Pages\CreateGame::route('/create'),
-            'view' => Pages\ViewGame::route('/{record}'),
-            'edit' => Pages\EditGame::route('/{record}/edit'),
+            'index' => ListGames::route('/'),
+            'create' => CreateGame::route('/create'),
+            'view' => ViewGame::route('/{record}'),
+            'edit' => EditGame::route('/{record}/edit'),
         ];
     }
 

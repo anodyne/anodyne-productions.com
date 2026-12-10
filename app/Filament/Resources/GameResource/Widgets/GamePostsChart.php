@@ -12,7 +12,7 @@ class GamePostsChart extends BaseWidget
 {
     public ?Model $record = null;
 
-    protected static ?string $pollingInterval = null;
+    protected ?string $pollingInterval = null;
 
     protected ?string $heading = 'Posts per day';
 

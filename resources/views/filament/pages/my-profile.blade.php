@@ -1,4 +1,4 @@
-<x-filament::page>
+<x-filament-panels::page>
     <div class="grid grid-cols-5 gap-8">
         <div class="col-span-2">
             <div class="prose dark:prose-invert">
@@ -8,7 +8,7 @@
         </div>
 
         <div class="col-span-3">
-            <x-filament-panels::form wire:submit="updateInfo">
+            <form wire:submit="updateInfo">
                 <x-filament::section>
                     {{ $this->editInfoForm }}
 
@@ -18,7 +18,7 @@
                         </x-filament::button>
                     </x-slot>
                 </x-filament::section>
-            </x-filament-panels::form>
+            </form>
         </div>
     </div>
 
@@ -31,7 +31,7 @@
         </div>
 
         <div class="col-span-3">
-            <x-filament-panels::form wire:submit="updatePassword">
+            <form wire:submit="updatePassword">
                 <x-filament::section>
                     {{ $this->changePasswordForm }}
 
@@ -41,7 +41,7 @@
                         </x-filament::button>
                     </x-slot>
                 </x-filament::section>
-            </x-filament-panels::form>
+            </form>
         </div>
     </div>
-</x-filament::page>
+</x-filament-panels::page>
