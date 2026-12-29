@@ -29,8 +29,8 @@ it('uses the configured sender or the site fallback for password reset mail', fu
 
     expect($message->getFrom()[0]->getAddress())->toBe($sender);
 })->with([
-    'null address' => ['null', 'no-reply@mg.anodyne-productions.com'],
-    'blank address' => ['', 'no-reply@mg.anodyne-productions.com'],
-    'whitespace-only address' => ['   ', 'no-reply@mg.anodyne-productions.com'],
+    'null address' => ['null', 'anodynehq@gmail.com'],
+    'blank address' => ['', 'anodynehq@gmail.com'],
+    'whitespace-only address' => ['   ', 'anodynehq@gmail.com'],
     'configured address' => ['sender@example.com', 'sender@example.com'],
 ]);
