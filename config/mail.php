@@ -100,8 +100,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => trim((string) env('MAIL_FROM_ADDRESS')) ?: 'anodynehq@gmail.com',
+        'name' => env('MAIL_FROM_NAME', 'Anodyne HQ'),
     ],
 
     /*
