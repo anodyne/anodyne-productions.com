@@ -35,6 +35,16 @@ beforeEach(function () {
     Filament::setCurrentPanel(Filament::getPanel('admin'));
 });
 
+it('shows a single dashboard link in the sidebar', function () {
+    $dashboardUrl = route('filament.admin.pages.dashboard');
+
+    $dashboardLinks = collect(Filament::getNavigation())
+        ->flatMap(fn ($group) => $group->getItems())
+        ->filter(fn ($item) => $item->getUrl() === $dashboardUrl);
+
+    expect($dashboardLinks)->toHaveCount(1);
+});
+
 it('keeps authentication actions as labeled buttons', function () {
     auth()->logout();
 
