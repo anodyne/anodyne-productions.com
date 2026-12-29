@@ -1,6 +1,9 @@
 name: CI
 
-on: [ "push", "pull_request" ]
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -33,28 +36,11 @@ jobs:
         shell: bash
 
   run-tests:
+    name: PHP 8.5 • mysql 8.4
     if: >-
       github.actor != 'dependabot[bot]' &&
       (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: true
-      matrix:
-        php: [ 8.5 ]
-        db: [ mysql84 ]
-        include:
-          - db: mysql84
-            db_name: mysql
-            db_version: "8.4"
-            db_port: 3306
-            db_user: root
-            db_pass: password
-            db_database: test
-            db_image: "mysql:8.4"
-            db_health: "mysqladmin ping -h 127.0.0.1 -uroot -ppassword --silent"
-
-    name: PHP ${{ matrix.php }} • ${{ matrix.db_name }} ${{ matrix.db_version }}
 
     env:
       APP_ENV: testing
@@ -66,14 +52,14 @@ jobs:
 
     services:
       db:
-        image: ${{ matrix.db_image }}
+        image: mysql:8.4
         ports:
-          - ${{ matrix.db_port }}:${{ matrix.db_port }}
+          - '3306:3306'
         env:
-          MYSQL_DATABASE: ${{ matrix.db_database }}
-          MYSQL_ROOT_PASSWORD: ${{ matrix.db_pass }}
+          MYSQL_DATABASE: test
+          MYSQL_ROOT_PASSWORD: password
         options: >-
-          --health-cmd="${{ matrix.db_health }}"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ppassword --silent"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=20
@@ -85,7 +71,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.5'
           extensions: >
             dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite,
             bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo,
@@ -125,7 +111,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ci-context-${{ matrix.php }}-${{ matrix.db_name }}-${{ matrix.db_version }}
+          name: ci-context-8.5-mysql
           path: |
             php-version.txt
             composer-show.txt
