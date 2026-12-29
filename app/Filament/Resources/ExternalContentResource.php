@@ -2,19 +2,22 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ExternalContentResource\Pages;
+use App\Filament\Resources\ExternalContentResource\Pages\CreateExternalContent;
+use App\Filament\Resources\ExternalContentResource\Pages\EditExternalContent;
+use App\Filament\Resources\ExternalContentResource\Pages\ListExternalContents;
+use App\Filament\Resources\ExternalContentResource\Pages\ViewExternalContent;
 use App\Models\ExternalContent;
-use Filament\Forms\Components\Section;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
-use Filament\Infolists\Components\Grid;
-use Filament\Infolists\Components\Section as InfolistSection;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -30,16 +33,16 @@ class ExternalContentResource extends Resource
 
     protected static ?string $navigationLabel = 'External Content';
 
-    protected static ?string $navigationIcon = 'flex-sharing-data';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-sharing-data';
 
-    protected static ?string $navigationGroup = 'Nova';
+    protected static string|\UnitEnum|null $navigationGroup = 'Nova';
 
     protected static ?int $navigationSort = 60;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->columns(2)
                     ->schema([
@@ -51,13 +54,13 @@ class ExternalContentResource extends Resource
             ]);
     }
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function infolist(Schema $schema): Schema
     {
-        return $infolist->schema([
+        return $schema->components([
             Grid::make(3)->schema([
                 Grid::make(1)
                     ->schema([
-                        InfolistSection::make()
+                        Section::make()
                             ->columns(2)
                             ->schema([
                                 TextEntry::make('name'),
@@ -68,7 +71,7 @@ class ExternalContentResource extends Resource
                     ->columnSpan(2),
                 Grid::make(1)
                     ->schema([
-                        InfolistSection::make('Active')
+                        Section::make('Active')
                             ->icon('flex-check-square')
                             ->iconColor('success')
                             ->schema([
@@ -77,7 +80,7 @@ class ExternalContentResource extends Resource
                                     ->state('This piece of external content is active and will be synced with any Nova 3 game.'),
                             ])
                             ->visible(fn (ExternalContent $record): bool => $record->active),
-                        InfolistSection::make('Inactive')
+                        Section::make('Inactive')
                             ->icon('flex-delete-square')
                             ->iconColor('danger')
                             ->schema([
@@ -106,10 +109,10 @@ class ExternalContentResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+            ->recordActions([
+                ViewAction::make(),
+                EditAction::make(),
+                DeleteAction::make(),
             ])
             ->emptyStateHeading('No external content found')
             ->emptyStateDescription('Create external content that will sync with Nova 3 games.')
@@ -126,10 +129,10 @@ class ExternalContentResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListExternalContents::route('/'),
-            'create' => Pages\CreateExternalContent::route('/create'),
-            'view' => Pages\ViewExternalContent::route('/{record}'),
-            'edit' => Pages\EditExternalContent::route('/{record}/edit'),
+            'index' => ListExternalContents::route('/'),
+            'create' => CreateExternalContent::route('/create'),
+            'view' => ViewExternalContent::route('/{record}'),
+            'edit' => EditExternalContent::route('/{record}/edit'),
         ];
     }
 }

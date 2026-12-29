@@ -5,13 +5,13 @@ namespace App\Filament\Resources\AddonResource\RelationManagers;
 use App\Enums\CompatibilityStatus;
 use App\Models\Compatibility;
 use App\Models\ReleaseSeries;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions\CreateAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -25,10 +25,10 @@ class CompatibilityRelationManager extends RelationManager
 
     protected static ?string $modelLabel = 'compatibility report';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Select::make('user_id')
                     ->relationship('user', 'name')
                     ->preload()
@@ -98,7 +98,7 @@ class CompatibilityRelationManager extends RelationManager
             ->headerActions([
                 CreateAction::make()->label('New compatibility report'),
             ])
-            ->actions([
+            ->recordActions([
                 ViewAction::make(),
                 DeleteAction::make(),
             ])

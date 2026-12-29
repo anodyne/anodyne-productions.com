@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\ReleaseResource\Pages;
 
 use App\Filament\Resources\ReleaseResource;
-use Filament\Pages\Actions;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditRelease extends EditRecord
@@ -13,8 +14,8 @@ class EditRelease extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\ViewAction::make(),
-            Actions\DeleteAction::make(),
+            ViewAction::make(),
+            DeleteAction::make(),
         ];
     }
 

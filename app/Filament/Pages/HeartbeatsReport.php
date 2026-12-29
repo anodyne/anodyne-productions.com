@@ -5,21 +5,21 @@ namespace App\Filament\Pages;
 use App\Enums\HeartbeatType;
 use App\Models\HeartbeatReport;
 use Filament\Pages\Page;
-use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class HeartbeatsReport extends Page implements HasTable
 {
-    use Tables\Concerns\InteractsWithTable;
+    use InteractsWithTable;
 
-    protected static ?string $navigationGroup = 'Reports';
+    protected static string|\UnitEnum|null $navigationGroup = 'Reports';
 
     protected static ?string $navigationLabel = 'Heartbeats Report';
 
-    protected static ?string $navigationIcon = 'flex-heart-rate';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-heart-rate';
 
     protected static ?int $navigationSort = 2;
 
@@ -27,7 +27,7 @@ class HeartbeatsReport extends Page implements HasTable
 
     protected ?string $subheading = 'Reports of the Nova heartbeat checks.';
 
-    protected static string $view = 'filament.pages.heartbeats-report';
+    protected string $view = 'filament.pages.heartbeats-report';
 
     public function mount(): void
     {

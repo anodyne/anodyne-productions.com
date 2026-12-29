@@ -20,7 +20,7 @@ describe('admin user', function () {
         livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertFormSet([
                 'version' => $this->release->version,
-                'severity' => $this->release->severity->value,
+                'severity' => $this->release->severity,
                 'link' => $this->release->link,
                 'notes' => $this->release->notes,
                 'upgrade_guide_link' => $this->release->upgrade_guide_link,
@@ -83,14 +83,14 @@ describe('staff user', function () {
 
     it('cannot fill form with release data', function () {
         livewire(EditRelease::class, ['record' => $this->release->getKey()])
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot update a release', function () {
         $newReleaseData = Release::factory()->make();
 
         livewire(EditRelease::class, ['record' => $this->release->getKey()])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(Release::class, [
             'id' => $this->release->id,
@@ -107,14 +107,14 @@ describe('standard user', function () {
 
     it('cannot fill form with release data', function () {
         livewire(EditRelease::class, ['record' => $this->release->getKey()])
-            ->assertForbidden();
+            ->assertNotFound();
     });
 
     it('cannot update a release', function () {
         $newReleaseData = Release::factory()->make();
 
         livewire(EditRelease::class, ['record' => $this->release->getKey()])
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(Release::class, [
             'id' => $this->release->id,

@@ -8,11 +8,11 @@ use Filament\Pages\Page;
 
 class NovaStats extends Page
 {
-    protected static ?string $navigationGroup = 'Reports';
+    protected static string|\UnitEnum|null $navigationGroup = 'Reports';
 
     protected static ?string $navigationLabel = 'Nova Game Stats';
 
-    protected static ?string $navigationIcon = 'flex-graph-dot';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-graph-dot';
 
     protected static ?int $navigationSort = 1;
 
@@ -20,7 +20,7 @@ class NovaStats extends Page
 
     protected ?string $subheading = 'This report provides an overview of the various telemetry stats collected about Nova games.';
 
-    protected static string $view = 'filament.pages.nova-stats';
+    protected string $view = 'filament.pages.nova-stats';
 
     public function mount(): void
     {

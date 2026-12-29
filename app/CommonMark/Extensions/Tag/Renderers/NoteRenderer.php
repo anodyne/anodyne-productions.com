@@ -14,7 +14,7 @@ class NoteRenderer implements NodeRendererInterface
         return new HtmlElement(
             'div',
             [
-                'class' => 'my-8 flex gap-2.5 rounded-2xl p-4 leading-6 border border-purple-500/20 bg-purple-50/50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-500/5 dark:text-purple-200 dark:[--tw-prose-links:theme(colors.white)] dark:[--tw-prose-links-hover:theme(colors.purple.300)',
+                'class' => 'my-8 flex gap-2.5 rounded-2xl p-4 leading-6 border border-purple-500/20 bg-purple-50/50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-500/5 dark:text-purple-200 dark:[--tw-prose-links:var(--color-white)] dark:[--tw-prose-links-hover:var(--color-purple-300)]',
             ],
             [
                 svg('flex-lightbulb')->class('h-6 w-6 flex-none')->toHtml(),

@@ -2,16 +2,19 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ReleaseSeriesResource\Pages;
+use App\Filament\Resources\ReleaseSeriesResource\Pages\CreateReleaseSeries;
+use App\Filament\Resources\ReleaseSeriesResource\Pages\EditReleaseSeries;
+use App\Filament\Resources\ReleaseSeriesResource\Pages\ListReleaseSeries;
+use App\Filament\Resources\ReleaseSeriesResource\Pages\ViewReleaseSeries;
 use App\Filament\Resources\ReleaseSeriesResource\RelationManagers\ReleasesRelationManager;
 use App\Models\ReleaseSeries;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -21,18 +24,18 @@ class ReleaseSeriesResource extends Resource
 {
     protected static ?string $model = ReleaseSeries::class;
 
-    protected static ?string $navigationIcon = 'flex-layers';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-layers';
 
     protected static bool $isGloballySearchable = false;
 
-    protected static ?string $navigationGroup = 'Nova';
+    protected static string|\UnitEnum|null $navigationGroup = 'Nova';
 
     protected static ?int $navigationSort = 40;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('name')->required()->columnSpanFull(),
                 Toggle::make('include_in_compatibility'),
             ]);
@@ -55,7 +58,7 @@ class ReleaseSeriesResource extends Resource
                     ->label('# of releases'),
                 ToggleColumn::make('include_in_compatibility'),
             ])
-            ->actions([
+            ->recordActions([
                 ViewAction::make()
                     ->icon('flex-eye')
                     ->size('md')
@@ -85,10 +88,10 @@ class ReleaseSeriesResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListReleaseSeries::route('/'),
-            'create' => Pages\CreateReleaseSeries::route('/create'),
-            'view' => Pages\ViewReleaseSeries::route('/{record}'),
-            'edit' => Pages\EditReleaseSeries::route('/{record}/edit'),
+            'index' => ListReleaseSeries::route('/'),
+            'create' => CreateReleaseSeries::route('/create'),
+            'view' => ViewReleaseSeries::route('/{record}'),
+            'edit' => EditReleaseSeries::route('/{record}/edit'),
         ];
     }
 }

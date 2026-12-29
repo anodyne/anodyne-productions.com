@@ -44,14 +44,14 @@ describe('staff user', function () {
     beforeEach(fn () => signInAsStaff());
 
     it('cannot render the create release series page', function () {
-        get(CreateReleaseSeries::getUrl())->assertForbidden();
+        get(CreateReleaseSeries::getUrl())->assertNotFound();
     });
 
     it('cannot create a release series', function () {
         $seriesData = ReleaseSeries::factory()->make();
 
         livewire(CreateReleaseSeries::class)
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(ReleaseSeries::class, [
             'name' => $seriesData->name,
@@ -64,14 +64,14 @@ describe('standard user', function () {
     beforeEach(fn () => signInAsUser());
 
     it('cannot render the create release series page', function () {
-        get(CreateReleaseSeries::getUrl())->assertForbidden();
+        get(CreateReleaseSeries::getUrl())->assertNotFound();
     });
 
     it('cannot create a release series', function () {
         $seriesData = ReleaseSeries::factory()->make();
 
         livewire(CreateReleaseSeries::class)
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(ReleaseSeries::class, [
             'name' => $seriesData->name,

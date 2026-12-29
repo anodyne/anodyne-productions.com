@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\SponsorTierResource\Pages;
 
 use App\Filament\Resources\SponsorTierResource;
-use Filament\Pages\Actions;
+use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewSponsorTier extends ViewRecord
@@ -13,7 +13,7 @@ class ViewSponsorTier extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\EditAction::make(),
+            EditAction::make(),
         ];
     }
 }

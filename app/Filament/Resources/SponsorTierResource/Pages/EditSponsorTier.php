@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\SponsorTierResource\Pages;
 
 use App\Filament\Resources\SponsorTierResource;
-use Filament\Pages\Actions;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditSponsorTier extends EditRecord
@@ -13,8 +14,8 @@ class EditSponsorTier extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\ViewAction::make(),
-            Actions\DeleteAction::make(),
+            ViewAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

@@ -3,18 +3,24 @@
 namespace App\Providers;
 
 use App\Components\Markdown;
-use App\Models;
 use App\Models\Addon;
 use App\Models\Game;
+use App\Models\Question;
+use App\Models\Sponsor;
+use App\Models\Version;
 use App\View\Components\Button;
+use Filament\Actions\Action;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\DetachAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\FileUpload;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Support\Facades\FilamentIcon;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\DetachAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ForceDeleteAction;
-use Filament\Tables\Actions\RestoreAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -35,9 +41,9 @@ class AppServiceProvider extends ServiceProvider
 
         Relation::morphMap([
             'addon' => Addon::class,
-            'question' => Models\Question::class,
-            'sponsor' => Models\Sponsor::class,
-            'version' => Models\Version::class,
+            'question' => Question::class,
+            'sponsor' => Sponsor::class,
+            'version' => Version::class,
         ]);
 
         $this->setupFactories();
@@ -87,6 +93,13 @@ class AppServiceProvider extends ServiceProvider
 
     protected function setupFilament(): void
     {
+        Table::configureUsing(fn (Table $table) => $table
+            ->deferFilters(false)
+            ->modifyUngroupedRecordActionsUsing(fn (Action $action) => $action->iconButton()));
+        Grid::configureUsing(fn (Grid $grid) => $grid->columnSpanFull());
+        Section::configureUsing(fn (Section $section) => $section->columnSpanFull());
+        FileUpload::configureUsing(fn (FileUpload $upload) => $upload->visibility('public'));
+
         FilamentIcon::register([
             'forms::components.repeater.actions.delete' => 'flex-delete-bin',
 
@@ -102,10 +115,6 @@ class AppServiceProvider extends ServiceProvider
             'tables::actions.toggle-columns' => 'flex-columns',
             'tables::search-field' => 'flex-search',
         ]);
-
-        Action::configureUsing(function (Action $action) {
-            $action->iconButton();
-        }, isImportant: true);
 
         DeleteAction::configureUsing(function (DeleteAction $action) {
             $action

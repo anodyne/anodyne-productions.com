@@ -7,21 +7,24 @@ use App\Filament\Resources\AddonResource;
 use App\Models\Addon;
 use Closure;
 use Filament\Pages\Page;
-use Filament\Tables;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Number;
 
 class RatingsReport extends Page implements HasTable
 {
-    use Tables\Concerns\InteractsWithTable;
+    use InteractsWithTable;
 
-    protected static ?string $navigationGroup = 'Reports';
+    protected static string|\UnitEnum|null $navigationGroup = 'Reports';
 
     protected static ?string $navigationLabel = 'Poor Ratings Report';
 
-    protected static ?string $navigationIcon = 'flex-thumbs-down';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-thumbs-down';
 
     protected static ?int $navigationSort = 5;
 
@@ -29,7 +32,7 @@ class RatingsReport extends Page implements HasTable
 
     protected ?string $subheading = 'This report provides an overview of add-ons with an average rating below 3.0.';
 
-    protected static string $view = 'filament.pages.ratings-report';
+    protected string $view = 'filament.pages.ratings-report';
 
     public function mount(): void
     {
@@ -39,20 +42,20 @@ class RatingsReport extends Page implements HasTable
     protected function getTableColumns(): array
     {
         return [
-            Tables\Columns\TextColumn::make('name')
+            TextColumn::make('name')
                 ->description(fn (Model $record) => $record->user->name)
                 ->searchable(),
-            Tables\Columns\TextColumn::make('type')->badge(),
-            Tables\Columns\TextColumn::make('products.name')
+            TextColumn::make('type')->badge(),
+            TextColumn::make('products.name')
                 ->label('Nova version(s)'),
-            Tables\Columns\TextColumn::make('rating')
+            TextColumn::make('rating')
                 ->icon('flex-favorite-star')
                 ->iconPosition('before'),
-            Tables\Columns\TextColumn::make('reviews_count')
+            TextColumn::make('reviews_count')
                 ->counts('reviews')
                 ->label('# of ratings')
                 ->alignCenter(),
-            Tables\Columns\IconColumn::make('published')
+            IconColumn::make('published')
                 ->alignCenter()
                 ->trueIcon('flex-check-square')
                 ->falseIcon('flex-delete-square'),
@@ -62,10 +65,10 @@ class RatingsReport extends Page implements HasTable
     protected function getTableFilters(): array
     {
         return [
-            Tables\Filters\SelectFilter::make('type')
+            SelectFilter::make('type')
                 ->multiple()
                 ->options(AddonType::class),
-            Tables\Filters\SelectFilter::make('author')
+            SelectFilter::make('author')
                 ->relationship('user', 'name')
                 ->multiple(),
         ];

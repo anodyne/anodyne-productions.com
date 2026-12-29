@@ -4,7 +4,7 @@
 ])
 
 <div x-data x-popover>
-  <button x-popover:button type="button" class="relative z-10 flex h-8 w-8 items-center justify-center [&:not(:focus-visible)]:focus:outline-none" aria-label="Toggle Navigation">
+  <button x-popover:button type="button" class="relative z-10 flex h-8 w-8 items-center justify-center [&:not(:focus-visible)]:focus:outline-hidden" aria-label="Toggle Navigation">
       <svg aria-hidden="true" class="h-3.5 w-3.5 overflow-visible stroke-slate-700" fill="none" stroke-width="2" stroke-linecap="round">
         <path
           d="M0 1H14M0 7H14M0 13H14"

@@ -13,6 +13,15 @@ This application runs on Laravel 13 with PHP 8.5. Composer resolves dependencies
 against PHP 8.5.0, and CI uses PHP 8.5. Use PHP 8.5 for the web server, queue
 workers, and scheduler as well.
 
+The admin panel uses Filament 5 and Livewire 4. Run `composer install` and
+`npm ci`, then `npm run build` to rebuild the frontend assets. Composer's
+`filament:upgrade` hook republishes the Filament assets and clears its caches.
+
+The public site and custom Filament theme use Tailwind CSS 4 through
+`@tailwindcss/postcss`. The public design tokens live in `resources/css/app.css`,
+with documentation prose rules in `typography.js`. Run `npm run dev` to develop
+either stylesheet.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

@@ -9,7 +9,7 @@
     @class([
         'ring-slate-300 focus-within:ring-purple-400 dark:ring-slate-200/[15%] dark:focus-within:ring-purple-700' => !$error,
         'ring-danger-400 dark:ring-danger-600 focus-within:ring-danger-400 dark:focus-within:ring-danger-600' => $error,
-        'group relative flex items-center relative w-full rounded-md py-2 px-3 bg-white dark:bg-slate-700/50 dark:focus-within:bg-slate-800 shadow-sm transition space-x-2 ring-1 focus-within:ring-2'
+        'group relative flex items-center relative w-full rounded-md py-2 px-3 bg-white dark:bg-slate-700/50 dark:focus-within:bg-slate-800 shadow-xs transition space-x-2 ring-1 focus-within:ring-2'
     ])
     {{ $attributes }}
 >

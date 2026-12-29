@@ -1,4 +1,4 @@
-module.exports = ({ theme }) => ({
+export default ({ theme }) => ({
   DEFAULT: {
     css: {
       '--tw-prose-body': theme('colors.slate.700'),
@@ -39,7 +39,7 @@ module.exports = ({ theme }) => ({
 
       // Base
       color: 'var(--tw-prose-body)',
-      fontSize: theme('fontSize.base')[0],
+      fontSize: 'var(--text-base)',
       lineHeight: theme('lineHeight.7'),
 
       // Layout
@@ -47,7 +47,7 @@ module.exports = ({ theme }) => ({
         maxWidth: theme('maxWidth.2xl'),
         marginLeft: 'auto',
         marginRight: 'auto',
-        '@screen lg': {
+        '@media (width >= 64rem)': {
           maxWidth: theme('maxWidth.3xl'),
           marginLeft: `calc(50% - min(50%, ${theme('maxWidth.lg')}))`,
           marginRight: `calc(50% - min(50%, ${theme('maxWidth.lg')}))`,
@@ -60,8 +60,8 @@ module.exports = ({ theme }) => ({
         marginBottom: theme('spacing.6'),
       },
       '[class~="lead"]': {
-        fontSize: theme('fontSize.lg')[0],
-        ...theme('fontSize.lg')[1],
+        fontSize: 'var(--text-lg)',
+        lineHeight: 'var(--text-lg--line-height)',
       },
 
       // Lists
@@ -148,11 +148,11 @@ module.exports = ({ theme }) => ({
         maxWidth: 'none',
         marginLeft: `calc(-1 * ${theme('spacing.4')})`,
         marginRight: `calc(-1 * ${theme('spacing.4')})`,
-        '@screen sm': {
+        '@media (width >= 40rem)': {
           marginLeft: `calc(-1 * ${theme('spacing.6')})`,
           marginRight: `calc(-1 * ${theme('spacing.6')})`,
         },
-        '@screen lg': {
+        '@media (width >= 64rem)': {
           marginLeft: `calc(-1 * ${theme('spacing.8')})`,
           marginRight: `calc(-1 * ${theme('spacing.8')})`,
         },
@@ -181,23 +181,23 @@ module.exports = ({ theme }) => ({
       h1: {
         color: 'var(--tw-prose-headings)',
         fontWeight: '800',
-        fontSize: theme('fontSize.4xl')[0],
-        ...theme('fontSize.4xl')[1],
+        fontSize: 'var(--text-4xl)',
+        lineHeight: 'var(--text-4xl--line-height)',
         marginBottom: theme('spacing.4'),
-        fontFamily: theme('fontFamily.display')[0],
+        fontFamily: 'var(--font-display)',
       },
       h2: {
         color: 'var(--tw-prose-headings)',
         fontWeight: '600',
-        fontSize: theme('fontSize.xl')[0],
-        ...theme('fontSize.xl')[1],
+        fontSize: 'var(--text-xl)',
+        lineHeight: 'var(--text-xl--line-height)',
         marginTop: theme('spacing.16'),
         marginBottom: theme('spacing.2'),
       },
       h3: {
         color: 'var(--tw-prose-headings)',
-        fontSize: theme('fontSize.base')[0],
-        ...theme('fontSize.base')[1],
+        fontSize: 'var(--text-base)',
+        lineHeight: 'var(--text-base--line-height)',
         fontWeight: '600',
         marginTop: theme('spacing.10'),
         marginBottom: theme('spacing.2'),
@@ -214,8 +214,8 @@ module.exports = ({ theme }) => ({
       },
       figcaption: {
         color: 'var(--tw-prose-captions)',
-        fontSize: theme('fontSize.xs')[0],
-        ...theme('fontSize.xs')[1],
+        fontSize: 'var(--text-xs)',
+        lineHeight: 'var(--text-xs--line-height)',
         marginTop: theme('spacing.2'),
       },
 
@@ -307,7 +307,7 @@ module.exports = ({ theme }) => ({
         paddingRight: theme('padding.6'),
         paddingBottom: theme('padding.6'),
         paddingLeft: theme('padding.6'),
-        fontSize: theme('fontSize.sm'),
+        fontSize: 'var(--text-sm)',
 
         code: {
           backgroundColor: theme('colors.transparent'),
@@ -316,7 +316,7 @@ module.exports = ({ theme }) => ({
           paddingRight: 0,
           paddingBottom: 0,
           paddingLeft: 0,
-          fontSize: theme('fontSize.sm'),
+          fontSize: 'var(--text-sm)',
         }
       },
       code: {
@@ -328,17 +328,17 @@ module.exports = ({ theme }) => ({
         paddingLeft: theme('padding[1.5]'),
         boxShadow: 'inset 0 0 0 1px var(--tw-prose-code-ring)',
         backgroundColor: 'var(--tw-prose-code-bg)',
-        fontSize: theme('fontSize.2xs'),
+        fontSize: 'var(--text-2xs)',
       },
       ':is(a, h1, h2, h3, blockquote, thead th) code': {
         color: 'inherit',
       },
       'h2 code': {
-        fontSize: theme('fontSize.base')[0],
+        fontSize: 'var(--text-base)',
         fontWeight: 'inherit',
       },
       'h3 code': {
-        fontSize: theme('fontSize.sm')[0],
+        fontSize: 'var(--text-sm)',
         fontWeight: 'inherit',
       },
 

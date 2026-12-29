@@ -241,12 +241,12 @@
         ])
     >
         @forelse ($this->addons as $addon)
-            <a href="{{ route('addons.show', [$addon->user, $addon]) }}" class="flex flex-col bg-white dark:bg-slate-800 overflow-hidden shadow hover:shadow-lg dark:shadow-lg rounded-3xl ring-1 ring-slate-900/5 transition">
+            <a href="{{ route('addons.show', [$addon->user, $addon]) }}" class="flex flex-col bg-white dark:bg-slate-800 overflow-hidden shadow-sm hover:shadow-lg dark:shadow-lg rounded-3xl ring-1 ring-slate-900/5 transition">
                 <div class="relative px-0.5 pt-0.5">
                     @if ($addon->getMedia('primary-preview')->count() === 1)
-                        <img src="{{ $addon->getFirstTemporaryUrl(now()->addMinutes(5), 'primary-preview') }}" alt="" class="w-full h-56 object-cover rounded-t-[calc(theme(borderRadius.3xl)-2px)] rounded-b-lg">
+                        <img src="{{ $addon->getFirstTemporaryUrl(now()->addMinutes(5), 'primary-preview') }}" alt="" class="w-full h-56 object-cover rounded-t-[calc(var(--radius-3xl)-2px)] rounded-b-lg">
                     @else
-                        <div class="bg-slate-200 dark:bg-slate-800 ring-1 ring-inset ring-slate-950/5 flex items-center justify-center px-6 py-16 rounded-t-[calc(theme(borderRadius.3xl)-2px)] rounded-b-lg">
+                        <div class="bg-slate-200 dark:bg-slate-800 ring-1 ring-inset ring-slate-950/5 flex items-center justify-center px-6 py-16 rounded-t-[calc(var(--radius-3xl)-2px)] rounded-b-lg">
                             <x-logos.nova.mark class="text-slate-400 dark:text-slate-600 h-24 w-auto" :colors="false"></x-logos.nova.mark>
                         </div>
                     @endif

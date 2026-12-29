@@ -2,7 +2,7 @@
     'image' => false,
 ])
 
-<div class="flex flex-col bg-white dark:bg-slate-800 overflow-hidden shadow dark:shadow-lg rounded-xl ring-1 ring-slate-900/5">
+<div class="flex flex-col bg-white dark:bg-slate-800 overflow-hidden shadow-sm dark:shadow-lg rounded-xl ring-1 ring-slate-900/5">
   @if ($image)
     <img src="{{ $image }}" alt="" class="w-full h-auto bg-cover">
   @endif

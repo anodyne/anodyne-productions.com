@@ -6,7 +6,7 @@ use App\Models\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Product>
+ * @extends Factory<Product>
  */
 class ProductFactory extends Factory
 {
@@ -15,7 +15,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => str(fake()->words(3, asText: true))->title(),
+            'name' => (string) str(fake()->words(3, asText: true))->title(),
             'description' => fake()->paragraph(),
             'published' => fake()->boolean(),
         ];

@@ -21,8 +21,8 @@
 							wire:click="$set('version', '{{ $v['value'] }}')"
 							@class([
 								'flex flex-col flex-1 px-3 py-1.5 transition rounded-lg text-left ring-1 ring-inset ring-white',
-								'bg-purple-600 ring-opacity-20' => data_get($selectedVersion, 'value') === $v['value'],
-								'bg-white bg-opacity-10 text-slate-200 hover:bg-opacity-15 ring-opacity-10' => data_get($selectedVersion, 'value') !== $v['value']
+								'bg-purple-600 ring-white/20' => data_get($selectedVersion, 'value') === $v['value'],
+								'bg-white/10 text-slate-200 hover:bg-white/15 ring-white/10' => data_get($selectedVersion, 'value') !== $v['value']
 							])
 							wire:key="version-{{ $v['id'] }}"
 						>
@@ -83,8 +83,8 @@
 							wire:click="$set('genre', '{{ $g['value'] }}')"
 							@class([
 								'flex-1 px-3 py-1.5 transition rounded-lg text-left ring-1 ring-inset ring-white',
-								'bg-purple-600 ring-opacity-20' => data_get($selectedGenre, 'value') === $g['value'],
-								'bg-white bg-opacity-10 text-slate-200 hover:bg-opacity-15 ring-opacity-10' => data_get($selectedGenre, 'value') !== $g['value'] || blank($genre)
+								'bg-purple-600 ring-white/20' => data_get($selectedGenre, 'value') === $g['value'],
+								'bg-white/10 text-slate-200 hover:bg-white/15 ring-white/10' => data_get($selectedGenre, 'value') !== $g['value'] || blank($genre)
 							])
 							wire:key="genre-{{ $g['id'] }}"
 						>

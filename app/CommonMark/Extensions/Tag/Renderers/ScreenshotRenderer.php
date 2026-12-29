@@ -14,7 +14,7 @@ class ScreenshotRenderer implements NodeRendererInterface
         return new HtmlElement(
             'div',
             [
-                'class' => 'px-8 overflow-hidden rounded-xl w-full bg-gradient-to-tr from-purple-500 dark:from-purple-600 to-cyan-400 dark:to-cyan-500 via-sky-500 dark:via-sky-600',
+                'class' => 'px-8 overflow-hidden rounded-xl w-full bg-linear-to-tr/srgb from-purple-500 dark:from-purple-600 to-cyan-400 dark:to-cyan-500 via-sky-500 dark:via-sky-600',
             ],
             new HtmlElement(
                 'img',

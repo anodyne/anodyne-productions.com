@@ -2,12 +2,22 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ProductResource\Pages;
+use App\Filament\Resources\ProductResource\Pages\CreateProduct;
+use App\Filament\Resources\ProductResource\Pages\EditProduct;
+use App\Filament\Resources\ProductResource\Pages\ListProducts;
+use App\Filament\Resources\ProductResource\Pages\ViewProduct;
 use App\Models\Product;
-use Filament\Forms;
-use Filament\Forms\Form;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Tables;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class ProductResource extends Resource
@@ -16,20 +26,20 @@ class ProductResource extends Resource
 
     protected static bool $isGloballySearchable = false;
 
-    protected static ?string $navigationIcon = 'flex-shipping-box';
+    protected static string|\BackedEnum|null $navigationIcon = 'flex-shipping-box';
 
-    protected static ?string $navigationGroup = 'System';
+    protected static string|\UnitEnum|null $navigationGroup = 'System';
 
     protected static ?int $navigationSort = 0;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Forms\Components\Card::make([
-                    Forms\Components\TextInput::make('name')->required()->columnSpan(1),
-                    Forms\Components\RichEditor::make('description')->columnSpan('full'),
-                    Forms\Components\Toggle::make('published'),
+        return $schema
+            ->components([
+                Section::make([
+                    TextInput::make('name')->required()->columnSpan(1),
+                    RichEditor::make('description')->columnSpan('full'),
+                    Toggle::make('published'),
                 ])
                     ->columns(2)
                     ->columnSpanFull(),
@@ -40,37 +50,39 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('name')
                     ->size('lg')
                     ->weight('bold'),
-                Tables\Columns\TextColumn::make('addons_count')
+                TextColumn::make('addons_count')
                     ->counts('addons')
                     ->label('# of add-ons'),
-                Tables\Columns\TextColumn::make('versions_count')
+                TextColumn::make('versions_count')
                     ->counts('versions')
                     ->label('# of versions'),
-                Tables\Columns\ToggleColumn::make('published'),
+                ToggleColumn::make('published')
+                    ->visible(fn (): bool => auth()->user()->isAdmin)
+                    ->authorize('update'),
             ])
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\ViewAction::make()
+            ->recordActions([
+                ViewAction::make()
                     ->icon('flex-eye')
                     ->size('md')
                     ->iconButton()
                     ->color('gray'),
-                Tables\Actions\EditAction::make()
+                EditAction::make()
                     ->icon('flex-edit-circle')
                     ->size('md')
                     ->iconButton()
                     ->color('gray'),
-                Tables\Actions\DeleteAction::make()
+                DeleteAction::make()
                     ->icon('flex-delete-bin')
                     ->size('md')
                     ->iconButton(),
             ])
-            ->bulkActions([]);
+            ->toolbarActions([]);
     }
 
     public static function getRelations(): array
@@ -83,10 +95,10 @@ class ProductResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListProducts::route('/'),
-            'create' => Pages\CreateProduct::route('/create'),
-            'view' => Pages\ViewProduct::route('/{record}'),
-            'edit' => Pages\EditProduct::route('/{record}/edit'),
+            'index' => ListProducts::route('/'),
+            'create' => CreateProduct::route('/create'),
+            'view' => ViewProduct::route('/{record}'),
+            'edit' => EditProduct::route('/{record}/edit'),
         ];
     }
 }

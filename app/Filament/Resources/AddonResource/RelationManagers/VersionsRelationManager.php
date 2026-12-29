@@ -3,16 +3,16 @@
 namespace App\Filament\Resources\AddonResource\RelationManagers;
 
 use App\Models\Version;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions\CreateAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -25,10 +25,10 @@ class VersionsRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'version';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('version')->required(),
                 Select::make('product')
                     ->label('Supported Nova version')
@@ -82,7 +82,7 @@ class VersionsRelationManager extends RelationManager
                     ->button()
                     ->successNotificationTitle('New add-on version created'),
             ])
-            ->actions([
+            ->recordActions([
                 EditAction::make()
                     ->successNotificationTitle('Add-on version updated'),
                 DeleteAction::make()

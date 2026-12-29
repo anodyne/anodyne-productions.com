@@ -42,7 +42,7 @@
           <div class="mx-auto max-w-2xl text-center">
             <h1 class="mt-4 relative mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">
               Nova 3
-              <div class="relative whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-sky-400">Feature Preview</div>
+              <div class="relative whitespace-nowrap bg-clip-text text-transparent bg-linear-to-r/srgb from-purple-500 to-sky-400">Feature Preview</div>
             </h1>
           </div>
 

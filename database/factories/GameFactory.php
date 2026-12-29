@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Enums\GameGenre;
+use App\Models\Game;
 use App\Models\Release;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Game>
+ * @extends Factory<Game>
  */
 class GameFactory extends Factory
 {
@@ -19,7 +20,7 @@ class GameFactory extends Factory
     public function definition()
     {
         return [
-            'name' => str(fake()->words(3, asText: true))->title(),
+            'name' => (string) str(fake()->words(3, asText: true))->title(),
             'url' => fake()->url,
             'genre' => fake()->randomElement(GameGenre::cases()),
             'release_id' => Release::factory(),
