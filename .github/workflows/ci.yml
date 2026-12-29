@@ -1,51 +1,133 @@
-on:
-  push:
-    branches:
-      - '**'
-
 name: CI
-jobs:
-  tests:
-    runs-on: ubuntu-latest
-    container:
-      image: kirschbaumdevelopment/laravel-test-runner:8.5
 
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: password
-          MYSQL_DATABASE: test
-        ports:
-          - 33306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+on: [ "push", "pull_request" ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-contributions:
+    name: Composer and PHP syntax checks
+    if: >-
+      github.actor == 'dependabot[bot]' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          persist-credentials: false
 
-      - name: Get Composer Cache Directory
-        id: composer-cache
-        run: |
-          echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
+          php-version: '8.5'
+          coverage: none
 
-      - name: Install composer dependencies
-        run: |
-          composer install --no-scripts
+      - name: Validate Composer files
+        run: composer --no-plugins validate --no-check-publish
 
-      - name: Prepare Laravel Application
+      - name: Check PHP syntax
+        run: git ls-files -z -- '*.php' ':(exclude)*.blade.php' | xargs -0 -r php -l
+        shell: bash
+
+  run-tests:
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: true
+      matrix:
+        php: [ 8.5 ]
+        db: [ mysql84 ]
+        include:
+          - db: mysql84
+            db_name: mysql
+            db_version: "8.4"
+            db_port: 3306
+            db_user: root
+            db_pass: password
+            db_database: test
+            db_image: "mysql:8.4"
+            db_health: "mysqladmin ping -h 127.0.0.1 -uroot -ppassword --silent"
+
+    name: PHP ${{ matrix.php }} • ${{ matrix.db_name }} ${{ matrix.db_version }}
+
+    env:
+      APP_ENV: testing
+      CACHE_DRIVER: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      BROADCAST_DRIVER: log
+      DB_HOST: 127.0.0.1
+
+    services:
+      db:
+        image: ${{ matrix.db_image }}
+        ports:
+          - ${{ matrix.db_port }}:${{ matrix.db_port }}
+        env:
+          MYSQL_DATABASE: ${{ matrix.db_database }}
+          MYSQL_ROOT_PASSWORD: ${{ matrix.db_pass }}
+        options: >-
+          --health-cmd="${{ matrix.db_health }}"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: >
+            dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite,
+            bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo,
+            pdo_mysql, pdo_pgsql
+          coverage: none
+          ini-values: opcache.enable_cli=1
+
+      - name: Add Wire Elements license
+        env:
+          WIRE_ELEMENTS_USERNAME: ${{ secrets.WIRE_ELEMENTS_USERNAME }}
+          WIRE_ELEMENTS_LICENSE_KEY: ${{ secrets.WIRE_ELEMENTS_LICENSE_KEY }}
+        run: composer config http-basic.wire-elements-pro.composer.sh "$WIRE_ELEMENTS_USERNAME" "$WIRE_ELEMENTS_LICENSE_KEY"
+
+      - name: Install dependencies
+        run: composer install -q --no-ansi --no-interaction --no-scripts --prefer-dist
+
+      - name: Configure Laravel testing environment
         run: |
-          php artisan key:generate --env=ci
-          cp .env.ci .env
           cp .env.ci .env.testing
+          php artisan key:generate --env=testing --no-interaction
 
-      - name: Run Testsuite
-        run: vendor/bin/pest
+      - name: Run migrations
+        run: php artisan migrate --no-interaction --force
+
+      - name: Run testsuite
+        run: ./vendor/bin/pest --parallel
+
+      - name: Upload CI context (on failure)
+        if: failure()
+        run: |
+          php -v > php-version.txt
+          composer show > composer-show.txt
+          php artisan about > laravel-about.txt || true
+        shell: bash
+
+      - name: Upload context artifacts (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-context-${{ matrix.php }}-${{ matrix.db_name }}-${{ matrix.db_version }}
+          path: |
+            php-version.txt
+            composer-show.txt
+            laravel-about.txt
+          retention-days: 7
