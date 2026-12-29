@@ -66,12 +66,11 @@ class IncompatibilityReport extends Page implements HasTable
                 ->relationship('releaseSeries', 'name')
                 ->label('Nova version'),
             SelectFilter::make('type')
-                ->relationship('addon', 'type')
-                ->options(
-                    collect(AddonType::cases())
-                        ->flatMap(fn ($type) => [$type->value => $type->getLabel()])
-                        ->all()
-                )
+                ->options(AddonType::class)
+                ->query(fn (Builder $query, array $data): Builder => $query->when(
+                    $data['value'] ?? null,
+                    fn (Builder $query, string $type): Builder => $query->whereRelation('addon', 'type', $type),
+                ))
                 ->label('Type'),
         ];
     }

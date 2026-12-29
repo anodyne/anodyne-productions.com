@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\AddonType;
+use App\Enums\CompatibilityStatus;
 use App\Filament\Pages\HeartbeatsReport;
 use App\Filament\Pages\IncompatibilityReport;
 use App\Filament\Pages\MissingVersionProductsReport;
@@ -17,6 +19,7 @@ use App\Filament\Resources\SponsorResource;
 use App\Filament\Resources\SponsorTierResource;
 use App\Filament\Resources\UserResource;
 use App\Models\Addon;
+use App\Models\Compatibility;
 use App\Models\Release;
 use App\Models\ReleaseSeries;
 use App\Models\User;
@@ -66,6 +69,37 @@ it('renders custom reports and remaining resource lists', function (string $page
     SponsorTierResource::class,
     UserResource::class,
 ]);
+
+it('filters incompatibility reports by add-on type', function () {
+    $user = auth()->user();
+    $series = ReleaseSeries::factory()->create();
+    $reports = [];
+
+    foreach ([AddonType::Extension, AddonType::Theme] as $type) {
+        $addon = Addon::factory()->for($user)->create(['type' => $type]);
+        $version = $addon->versions()->create(['version' => '1.0.0', 'published' => true]);
+
+        $reports[] = Compatibility::create([
+            'user_id' => $user->id,
+            'addon_id' => $addon->id,
+            'version_id' => $version->id,
+            'release_series_id' => $series->id,
+            'status' => CompatibilityStatus::Incompatible,
+        ]);
+    }
+
+    [$extensionReport, $themeReport] = $reports;
+
+    get(IncompatibilityReport::getUrl())->assertOk();
+
+    livewire(IncompatibilityReport::class)
+        ->assertCanSeeTableRecords($reports)
+        ->filterTable('type', AddonType::Extension)
+        ->assertCanSeeTableRecords([$extensionReport])
+        ->assertCanNotSeeTableRecords([$themeReport])
+        ->filterTable('type', null)
+        ->assertCanSeeTableRecords($reports);
+});
 
 it('renders add-on forms, widgets, and review stars', function () {
     $addon = Addon::factory()->for(User::factory())->create();
