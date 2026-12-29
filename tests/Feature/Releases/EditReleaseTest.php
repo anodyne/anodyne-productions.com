@@ -1,11 +1,8 @@
 <?php
 
-use App\Filament\Resources\ReleaseResource\Pages\ManageReleases;
-use App\Filament\Resources\ReleaseSeriesResource;
-use App\Filament\Resources\ReleaseSeriesResource\Pages\EditReleaseSeries;
+use App\Filament\Resources\ReleaseResource\Pages\EditRelease;
 use App\Models\Release;
-use App\Models\ReleaseSeries;
-use Filament\Tables\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
@@ -20,9 +17,8 @@ describe('admin user', function () {
     beforeEach(fn () => signInAsAdmin());
 
     it('fills form with release data', function () {
-        livewire(ManageReleases::class)
-            ->mountTableAction(EditAction::class, $this->release)
-            ->assertTableActionDataSet([
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->assertFormSet([
                 'version' => $this->release->version,
                 'severity' => $this->release->severity->value,
                 'link' => $this->release->link,
@@ -35,15 +31,16 @@ describe('admin user', function () {
     it('updates a release', function () {
         $newReleaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
-            ->callTableAction(EditAction::class, $this->release, data: [
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->fillForm([
                 'version' => $newReleaseData->version,
                 'severity' => $newReleaseData->severity,
                 'link' => $newReleaseData->link,
                 'published' => $newReleaseData->published,
                 'release_series_id' => $newReleaseData->release_series_id,
             ])
-            ->assertHasNoTableActionErrors()
+            ->call('save')
+            ->assertHasNoFormErrors()
             ->assertNotified();
 
         assertDatabaseHas(Release::class, [
@@ -54,21 +51,46 @@ describe('admin user', function () {
             'published' => $newReleaseData->published,
         ]);
     });
+
+    it('can delete a release from the edit page', function () {
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->callAction(DeleteAction::class)
+            ->assertNotified();
+
+        assertDatabaseMissing(Release::class, ['id' => $this->release->id]);
+    });
+
+    it('requires version, severity, link, and release series', function () {
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->fillForm([
+                'version' => null,
+                'severity' => null,
+                'link' => null,
+                'release_series_id' => null,
+            ])
+            ->call('save')
+            ->assertHasFormErrors([
+                'version' => 'required',
+                'severity' => 'required',
+                'link' => 'required',
+                'release_series_id' => 'required',
+            ]);
+    });
 });
 
 describe('staff user', function () {
     beforeEach(fn () => signInAsStaff());
 
     it('cannot fill form with release data', function () {
-        livewire(ManageReleases::class)
-            ->assertTableActionHidden(EditAction::class, $this->release);
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->assertForbidden();
     });
 
     it('cannot update a release', function () {
         $newReleaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
-            ->assertTableActionHidden(EditAction::class, $this->release);
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
+            ->assertForbidden();
 
         assertDatabaseMissing(Release::class, [
             'id' => $this->release->id,
@@ -84,14 +106,14 @@ describe('standard user', function () {
     beforeEach(fn () => signInAsUser());
 
     it('cannot fill form with release data', function () {
-        livewire(ManageReleases::class)
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertForbidden();
     });
 
     it('cannot update a release', function () {
         $newReleaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertForbidden();
 
         assertDatabaseMissing(Release::class, [
@@ -105,43 +127,37 @@ describe('standard user', function () {
 });
 
 describe('unauthenticated user', function () {
-    it('cannot render the edit release series page', function () {
-        get(ReleaseSeriesResource::getUrl('edit', [
-            'record' => $this->series,
-        ]))
+    it('redirects guests from the edit release page to login', function () {
+        get(EditRelease::getUrl(['record' => $this->release]))
             ->assertRedirectToRoute('filament.admin.auth.login');
     });
 
-    it('cannot fill form with release series data', function () {
-        livewire(EditReleaseSeries::class, [
-            'record' => $this->series->getKey(),
-        ])
+    it('cannot fill form with release data', function () {
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertForbidden();
     });
 
-    it('cannot update a release series', function () {
-        $newSeriesData = ReleaseSeries::factory()->make();
+    it('cannot update a release', function () {
+        $newReleaseData = Release::factory()->make();
 
-        livewire(EditReleaseSeries::class, [
-            'record' => $this->series->getKey(),
-        ])
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertForbidden();
 
-        assertDatabaseMissing(ReleaseSeries::class, [
-            'id' => $this->series->id,
-            'name' => $newSeriesData->name,
-            'include_in_compatibility' => $newSeriesData->include_in_compatibility,
+        assertDatabaseMissing(Release::class, [
+            'id' => $this->release->id,
+            'version' => $newReleaseData->version,
+            'severity' => $newReleaseData->severity,
+            'link' => $newReleaseData->link,
+            'published' => $newReleaseData->published,
         ]);
     });
 
-    it('cannot delete a release series', function () {
-        livewire(EditReleaseSeries::class, [
-            'record' => $this->series->getKey(),
-        ])
+    it('cannot delete a release', function () {
+        livewire(EditRelease::class, ['record' => $this->release->getKey()])
             ->assertForbidden();
 
-        assertDatabaseHas(ReleaseSeries::class, [
-            'id' => $this->series->id,
+        assertDatabaseHas(Release::class, [
+            'id' => $this->release->id,
         ]);
     });
 });

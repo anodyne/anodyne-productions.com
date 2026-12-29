@@ -211,6 +211,8 @@ it('can create a new game registration for a game pre-Telemetry', function () {
 });
 
 it('sets the install date to now for a fresh install', function () {
+    $this->freezeSecond();
+
     $data = [
         'name' => 'USS Nova',
         'version' => $this->release->version,
@@ -271,7 +273,7 @@ it('sets the install date to the game install date for an update', function () {
 
     assertNotNull($game->nova_installed_at);
     assertNotEquals($game->nova_installed_at->toIso8601String(), $game->nova_updated_at->toIso8601String());
-    assertEquals($game->nova_installed_at->toIso8601String(), now()->subDay()->toIso8601String());
+    assertEquals($installed->toIso8601String(), $game->nova_installed_at->toIso8601String());
     assertNotEquals($game->nova_installed_at->toIso8601String(), $date->toIso8601String());
 });
 

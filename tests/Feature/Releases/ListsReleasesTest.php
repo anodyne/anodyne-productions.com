@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Filament\Resources\ProductResource\Pages\ListProducts;
 use App\Filament\Resources\ReleaseResource;
-use App\Filament\Resources\ReleaseResource\Pages\ManageReleases;
-use App\Models\Product;
+use App\Filament\Resources\ReleaseResource\Pages\ListReleases;
 use App\Models\Release;
 use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Actions\EditAction;
@@ -29,9 +27,9 @@ describe('admin user', function () {
     });
 
     it('lists releases', function () {
-        $releases = Release::get();
+        $releases = Release::factory()->count(4)->create()->prepend($this->release);
 
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertTableColumnExists('version')
             ->assertTableColumnExists('date')
             ->assertTableColumnExists('severity')
@@ -45,26 +43,23 @@ describe('admin user', function () {
     });
 
     it('can update the published state of a release', function () {
-        // $product = Product::first();
+        livewire(ListReleases::class)
+            ->call('updateTableColumnState', 'published', (string) $this->release->getKey(), false);
 
-        // livewire(ListProducts::class);
-
-        // assertDatabaseHas(Product::class, [
-        //     'id' => $product->id,
-        //     'published' => false,
-        // ]);
-    })->skip();
+        assertDatabaseHas(Release::class, [
+            'id' => $this->release->id,
+            'published' => false,
+        ]);
+    });
 
     it('can delete a release', function () {
-        $release = Release::first();
-
-        livewire(ManageReleases::class)
-            ->callTableAction(DeleteAction::class, $release)
-            ->assertHasNoActionErrors()
+        livewire(ListReleases::class)
+            ->callTableAction(DeleteAction::class, $this->release)
+            ->assertHasNoTableActionErrors()
             ->assertNotified();
 
         assertDatabaseMissing(Release::class, [
-            'id' => $release->id,
+            'id' => $this->release->id,
         ]);
     });
 });
@@ -78,15 +73,15 @@ describe('staff user', function () {
     });
 
     it('lists releases', function () {
-        $releases = Release::get();
+        $releases = Release::factory()->count(4)->create()->prepend($this->release);
 
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertTableColumnExists('version')
             ->assertTableColumnExists('date')
             ->assertTableColumnExists('severity')
             ->assertTableColumnExists('games_count')
             ->assertTableColumnExists('releaseSeries.name')
-            ->assertTableColumnDoesNotExist('published')
+            ->assertTableColumnHidden('published')
             ->assertCanSeeTableRecords($releases)
             ->assertTableActionVisible(ViewAction::class, $releases->first())
             ->assertTableActionHidden(EditAction::class, $releases->first())
@@ -94,13 +89,11 @@ describe('staff user', function () {
     });
 
     it('cannot delete a release', function () {
-        $release = Release::first();
-
-        livewire(ManageReleases::class)
-            ->assertTableActionHidden(DeleteAction::class, $release);
+        livewire(ListReleases::class)
+            ->assertTableActionHidden(DeleteAction::class, $this->release);
 
         assertDatabaseHas(Release::class, [
-            'id' => $release->id,
+            'id' => $this->release->id,
         ]);
     });
 });
@@ -114,18 +107,16 @@ describe('standard user', function () {
     });
 
     it('cannot list releases', function () {
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertForbidden();
     });
 
     it('cannot delete a release', function () {
-        $release = Release::first();
-
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertForbidden();
 
         assertDatabaseHas(Release::class, [
-            'id' => $release->id,
+            'id' => $this->release->id,
         ]);
     });
 });
@@ -137,18 +128,16 @@ describe('unauthenticated user', function () {
     });
 
     it('cannot list releases', function () {
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertForbidden();
     });
 
     it('cannot delete a release', function () {
-        $release = Release::first();
-
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertForbidden();
 
         assertDatabaseHas(Release::class, [
-            'id' => $release->id,
+            'id' => $this->release->id,
         ]);
     });
 });
