@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Filament\Resources\ReleaseResource\Pages\ManageReleases;
+use App\Filament\Resources\ReleaseResource\Pages\CreateRelease;
+use App\Filament\Resources\ReleaseResource\Pages\ListReleases;
 use App\Models\Release;
 use Filament\Actions\CreateAction;
 
@@ -18,15 +19,16 @@ describe('admin user', function () {
     it('creates a release', function () {
         $releaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
-            ->callAction(CreateAction::class, data: [
+        livewire(CreateRelease::class)
+            ->fillForm([
                 'version' => $releaseData->version,
                 'severity' => $releaseData->severity,
                 'link' => $releaseData->link,
                 'published' => $releaseData->published,
                 'release_series_id' => $releaseData->release_series_id,
             ])
-            ->assertHasNoActionErrors()
+            ->call('create')
+            ->assertHasNoFormErrors()
             ->assertNotified();
 
         assertDatabaseHas(Release::class, [
@@ -37,6 +39,23 @@ describe('admin user', function () {
             'release_series_id' => $releaseData->release_series_id,
         ]);
     });
+
+    it('requires version, severity, link, and release series', function () {
+        livewire(CreateRelease::class)
+            ->fillForm([
+                'version' => null,
+                'severity' => null,
+                'link' => null,
+                'release_series_id' => null,
+            ])
+            ->call('create')
+            ->assertHasFormErrors([
+                'version' => 'required',
+                'severity' => 'required',
+                'link' => 'required',
+                'release_series_id' => 'required',
+            ]);
+    });
 });
 
 describe('staff user', function () {
@@ -45,8 +64,10 @@ describe('staff user', function () {
     it('cannot create a release', function () {
         $releaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
+        livewire(ListReleases::class)
             ->assertActionHidden(CreateAction::class);
+
+        livewire(CreateRelease::class)->assertForbidden();
 
         assertDatabaseMissing(Release::class, [
             'version' => $releaseData->version,
@@ -64,7 +85,7 @@ describe('standard user', function () {
     it('cannot create a release', function () {
         $releaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
+        livewire(CreateRelease::class)
             ->assertForbidden();
 
         assertDatabaseMissing(Release::class, [
@@ -81,7 +102,7 @@ describe('unauthenticated user', function () {
     it('cannot create a release', function () {
         $releaseData = Release::factory()->make();
 
-        livewire(ManageReleases::class)
+        livewire(CreateRelease::class)
             ->assertForbidden();
 
         assertDatabaseMissing(Release::class, [

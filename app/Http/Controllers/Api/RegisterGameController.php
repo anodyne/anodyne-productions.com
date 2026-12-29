@@ -37,6 +37,11 @@ class RegisterGameController extends Controller
         $release = Release::version($request->version)->first();
 
         $previousRelease = $game->release;
+        $previousVersion = $request->input('previous_version');
+
+        if ($previousRelease === null && is_string($previousVersion) && $previousVersion !== '') {
+            $previousRelease = Release::version($previousVersion)->first();
+        }
 
         $data = [
             'name' => $request->name ?? $request->url,
