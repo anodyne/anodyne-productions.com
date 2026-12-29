@@ -67,7 +67,7 @@ describe('staff user', function () {
         livewire(ListReleases::class)
             ->assertActionHidden(CreateAction::class);
 
-        livewire(CreateRelease::class)->assertForbidden();
+        livewire(CreateRelease::class)->assertNotFound();
 
         assertDatabaseMissing(Release::class, [
             'version' => $releaseData->version,
@@ -86,7 +86,7 @@ describe('standard user', function () {
         $releaseData = Release::factory()->make();
 
         livewire(CreateRelease::class)
-            ->assertForbidden();
+            ->assertNotFound();
 
         assertDatabaseMissing(Release::class, [
             'version' => $releaseData->version,
